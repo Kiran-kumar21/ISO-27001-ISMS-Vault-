@@ -1,0 +1,17 @@
+{
+    "confidentiality": {
+        "title": "Confidentiality",
+        "desc": "Protection from unauthorized disclosure. Ensuring that information is accessible only to those authorized to have access.",
+        "fail": "Sensitive customer PII (Personal Identifiable Information) leaked because an employee sent it over unencrypted email."
+    },
+    "integrity": {
+        "title": "Integrity",
+        "desc": "Protection from unauthorized alteration. Safeguarding the accuracy and completeness of information and processing methods.",
+        "fail": "An attacker modifies the company's financial balance sheet records because database write-permissions were too loose."
+    },
+    "availability": {
+        "title": "Availability",
+        "desc": "Ensuring authorized users have timely and reliable access to information and assets.",
+        "fail": "A DDoS attack takes down the customer-facing portal for 24 hours because there was no incident response plan for traffic surge."
+    }
+}

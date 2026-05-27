@@ -1,0 +1,1047 @@
+{
+    "labels": [
+        "Organizational (37)",
+        "People (8)",
+        "Physical (14)",
+        "Technological (34)"
+    ],
+    "data": [
+        37,
+        8,
+        14,
+        34
+    ],
+    "details": {
+        "0": [
+            {
+                "id": "A.5.1",
+                "title": "Policies for Information Security",
+                "points": [
+                    "Define overall security direction.",
+                    "Approved by management.",
+                    "Communicated to employees.",
+                    "Reviewed periodically.",
+                    "Aligns with business goals."
+                ]
+            },
+            {
+                "id": "A.5.2",
+                "title": "Information Security Roles & Responsibilities",
+                "points": [
+                    "Assign clear ownership.",
+                    "Avoid responsibility gaps.",
+                    "Document duties.",
+                    "Include third parties.",
+                    "Supports accountability."
+                ]
+            },
+            {
+                "id": "A.5.3",
+                "title": "Segregation of Duties",
+                "points": [
+                    "Split critical tasks.",
+                    "Prevent fraud/errors.",
+                    "Reduce misuse risk.",
+                    "Applied in finance/IT.",
+                    "Improves checks and balances."
+                ]
+            },
+            {
+                "id": "A.5.4",
+                "title": "Management Responsibilities",
+                "points": [
+                    "Leaders enforce security.",
+                    "Promote awareness.",
+                    "Allocate resources.",
+                    "Monitor compliance.",
+                    "Drive culture."
+                ]
+            },
+            {
+                "id": "A.5.5",
+                "title": "Contact with Authorities",
+                "points": [
+                    "Maintain legal contacts.",
+                    "Report incidents quickly.",
+                    "Follow regulations.",
+                    "Enable cooperation.",
+                    "Ensure compliance."
+                ]
+            },
+            {
+                "id": "A.5.6",
+                "title": "Contact with Special Interest Groups",
+                "points": [
+                    "Join security forums.",
+                    "Share threat intel.",
+                    "Learn best practices.",
+                    "Stay updated.",
+                    "Improve defenses."
+                ]
+            },
+            {
+                "id": "A.5.7",
+                "title": "Threat Intelligence",
+                "points": [
+                    "Collect threat data.",
+                    "Analyze risks.",
+                    "Share insights internally.",
+                    "Update controls.",
+                    "Prevent attacks."
+                ]
+            },
+            {
+                "id": "A.5.8",
+                "title": "Information Security in Project Management",
+                "points": [
+                    "Include security in projects.",
+                    "Risk assess early.",
+                    "Define requirements.",
+                    "Monitor lifecycle.",
+                    "Avoid late fixes."
+                ]
+            },
+            {
+                "id": "A.5.9",
+                "title": "Inventory of Information & Assets",
+                "points": [
+                    "List all assets.",
+                    "Assign owners.",
+                    "Update regularly.",
+                    "Track location.",
+                    "Enable control."
+                ]
+            },
+            {
+                "id": "A.5.10",
+                "title": "Acceptable Use of Information",
+                "points": [
+                    "Define usage rules.",
+                    "Prevent misuse.",
+                    "Cover email/internet.",
+                    "Train users.",
+                    "Enforce policy."
+                ]
+            },
+            {
+                "id": "A.5.11",
+                "title": "Return of Assets",
+                "points": [
+                    "Collect devices/data.",
+                    "During exit/role change.",
+                    "Prevent leakage.",
+                    "Document return.",
+                    "Ensure accountability."
+                ]
+            },
+            {
+                "id": "A.5.12",
+                "title": "Classification of Information",
+                "points": [
+                    "Label sensitivity levels.",
+                    "Public/Internal/Confidential.",
+                    "Guide protection.",
+                    "Support compliance.",
+                    "Avoid over/under control."
+                ]
+            },
+            {
+                "id": "A.5.13",
+                "title": "Labelling of Information",
+                "points": [
+                    "Apply tags clearly.",
+                    "Match classification.",
+                    "Aid handling.",
+                    "Reduce confusion.",
+                    "Support automation."
+                ]
+            },
+            {
+                "id": "A.5.14",
+                "title": "Information Transfer",
+                "points": [
+                    "Secure data sharing.",
+                    "Use encryption.",
+                    "Define channels.",
+                    "Verify recipients.",
+                    "Log transfers."
+                ]
+            },
+            {
+                "id": "A.5.15",
+                "title": "Access Control",
+                "points": [
+                    "Define access rules.",
+                    "Least privilege.",
+                    "Role-based.",
+                    "Review regularly.",
+                    "Prevent unauthorized use."
+                ]
+            },
+            {
+                "id": "A.5.16",
+                "title": "Identity Management",
+                "points": [
+                    "Unique user IDs.",
+                    "Lifecycle control.",
+                    "Joiner/Mover/Leaver.",
+                    "Avoid shared IDs.",
+                    "Improve traceability."
+                ]
+            },
+            {
+                "id": "A.5.17",
+                "title": "Authentication Information",
+                "points": [
+                    "Protect passwords/keys.",
+                    "Strong complexity.",
+                    "MFA usage.",
+                    "No sharing.",
+                    "Secure storage."
+                ]
+            },
+            {
+                "id": "A.5.18",
+                "title": "Access Rights",
+                "points": [
+                    "Grant on need.",
+                    "Approval workflow.",
+                    "Periodic review.",
+                    "Remove unused.",
+                    "Audit logs."
+                ]
+            },
+            {
+                "id": "A.5.19",
+                "title": "Supplier Relationships",
+                "points": [
+                    "Define expectations.",
+                    "Security clauses.",
+                    "Risk assessment.",
+                    "Monitor vendors.",
+                    "Maintain trust."
+                ]
+            },
+            {
+                "id": "A.5.20",
+                "title": "Supplier Agreements",
+                "points": [
+                    "Contracts include security.",
+                    "NDA clauses.",
+                    "Compliance terms.",
+                    "Data handling rules.",
+                    "Legal coverage."
+                ]
+            },
+            {
+                "id": "A.5.21",
+                "title": "ICT Supply Chain Security",
+                "points": [
+                    "Assess component risks.",
+                    "Verify sources.",
+                    "Monitor integrity.",
+                    "Avoid tampering.",
+                    "Secure logistics."
+                ]
+            },
+            {
+                "id": "A.5.22",
+                "title": "Monitoring Supplier Services",
+                "points": [
+                    "Regular audits.",
+                    "Performance checks.",
+                    "Incident reporting.",
+                    "SLA tracking.",
+                    "Continuous oversight."
+                ]
+            },
+            {
+                "id": "A.5.23",
+                "title": "Cloud Security",
+                "points": [
+                    "Define responsibilities.",
+                    "Shared model clarity.",
+                    "Data protection.",
+                    "Compliance checks.",
+                    "Vendor assurance."
+                ]
+            },
+            {
+                "id": "A.5.24",
+                "title": "Incident Management Planning",
+                "points": [
+                    "Define process.",
+                    "Assign roles.",
+                    "Escalation paths.",
+                    "Response steps.",
+                    "Preparedness."
+                ]
+            },
+            {
+                "id": "A.5.25",
+                "title": "Incident Assessment & Decision",
+                "points": [
+                    "Evaluate severity.",
+                    "Classify impact.",
+                    "Decide response.",
+                    "Document findings.",
+                    "Speed recovery."
+                ]
+            },
+            {
+                "id": "A.5.26",
+                "title": "Incident Response",
+                "points": [
+                    "Contain threat.",
+                    "Eradicate cause.",
+                    "Restore services.",
+                    "Communicate status.",
+                    "Learn lessons."
+                ]
+            },
+            {
+                "id": "A.5.27",
+                "title": "Learning from Incidents",
+                "points": [
+                    "Root cause analysis.",
+                    "Improve controls.",
+                    "Update policies.",
+                    "Train staff.",
+                    "Prevent repeat."
+                ]
+            },
+            {
+                "id": "A.5.28",
+                "title": "Evidence Collection",
+                "points": [
+                    "Preserve logs.",
+                    "Legal validity.",
+                    "Chain of custody.",
+                    "Forensics support.",
+                    "Compliance ready."
+                ]
+            },
+            {
+                "id": "A.5.29",
+                "title": "Information Security During Disruption",
+                "points": [
+                    "Maintain security.",
+                    "During outages.",
+                    "Backup plans.",
+                    "Alternative sites.",
+                    "Resilience focus."
+                ]
+            },
+            {
+                "id": "A.5.30",
+                "title": "ICT Readiness for Business Continuity",
+                "points": [
+                    "Disaster recovery.",
+                    "System redundancy.",
+                    "Recovery tests.",
+                    "Documentation.",
+                    "Minimize downtime."
+                ]
+            },
+            {
+                "id": "A.5.31",
+                "title": "Legal, Statutory & Contractual Requirements",
+                "points": [
+                    "Identify laws.",
+                    "Monitor changes.",
+                    "Ensure compliance.",
+                    "Avoid penalties.",
+                    "Regular reviews."
+                ]
+            },
+            {
+                "id": "A.5.32",
+                "title": "Intellectual Property Rights",
+                "points": [
+                    "Respect copyrights.",
+                    "License software.",
+                    "Prevent piracy.",
+                    "Legal protection.",
+                    "Awareness training."
+                ]
+            },
+            {
+                "id": "A.5.33",
+                "title": "Protection of Records",
+                "points": [
+                    "Secure archives.",
+                    "Retention periods.",
+                    "Integrity assurance.",
+                    "Access control.",
+                    "Compliance."
+                ]
+            },
+            {
+                "id": "A.5.34",
+                "title": "Privacy & PII Protection",
+                "points": [
+                    "Safeguard personal data.",
+                    "Consent rules.",
+                    "Data minimization.",
+                    "Legal compliance.",
+                    "Breach response."
+                ]
+            },
+            {
+                "id": "A.5.35",
+                "title": "Independent Review",
+                "points": [
+                    "External/internal audits.",
+                    "Objective checks.",
+                    "Identify gaps.",
+                    "Recommend fixes.",
+                    "Improve ISMS."
+                ]
+            },
+            {
+                "id": "A.5.36",
+                "title": "Compliance with Policies",
+                "points": [
+                    "Monitor adherence.",
+                    "Conduct reviews.",
+                    "Correct deviations.",
+                    "Management oversight.",
+                    "Continuous improvement."
+                ]
+            },
+            {
+                "id": "A.5.37",
+                "title": "Documented Operating Procedures",
+                "points": [
+                    "Step-by-step guides.",
+                    "Consistency.",
+                    "Training support.",
+                    "Version control.",
+                    "Easy reference."
+                ]
+            }
+        ],
+        "1": [
+            {
+                "id": "A.6.1",
+                "title": "Screening",
+                "points": [
+                    "Background checks.",
+                    "Role based.",
+                    "Legal compliance.",
+                    "Reduce insider risk.",
+                    "Document results."
+                ]
+            },
+            {
+                "id": "A.6.2",
+                "title": "Terms of Employment",
+                "points": [
+                    "Security clauses.",
+                    "NDA inclusion.",
+                    "Clear expectations.",
+                    "Legal enforceability.",
+                    "Policy acceptance."
+                ]
+            },
+            {
+                "id": "A.6.3",
+                "title": "Awareness, Education & Training",
+                "points": [
+                    "Regular programs.",
+                    "Phishing drills.",
+                    "Role specific.",
+                    "Continuous learning.",
+                    "Behavior change."
+                ]
+            },
+            {
+                "id": "A.6.4",
+                "title": "Disciplinary Process",
+                "points": [
+                    "Defined penalties.",
+                    "Fair treatment.",
+                    "Policy violations.",
+                    "Deterrence.",
+                    "Documentation."
+                ]
+            },
+            {
+                "id": "A.6.5",
+                "title": "Responsibilities After Termination",
+                "points": [
+                    "Revoke access.",
+                    "Collect assets.",
+                    "NDA reminders.",
+                    "Data return.",
+                    "Prevent misuse."
+                ]
+            },
+            {
+                "id": "A.6.6",
+                "title": "Confidentiality Agreements",
+                "points": [
+                    "Protect secrets.",
+                    "Legal binding.",
+                    "Third parties too.",
+                    "Renewal clauses.",
+                    "Enforceable."
+                ]
+            },
+            {
+                "id": "A.6.7",
+                "title": "Remote Working",
+                "points": [
+                    "Secure VPN.",
+                    "Device control.",
+                    "Home security.",
+                    "Clear rules.",
+                    "Monitoring."
+                ]
+            },
+            {
+                "id": "A.6.8",
+                "title": "Information Security Event Reporting",
+                "points": [
+                    "Encourage reporting.",
+                    "Clear channels.",
+                    "No blame culture.",
+                    "Fast escalation.",
+                    "Record events."
+                ]
+            }
+        ],
+        "2": [
+            {
+                "id": "A.7.1",
+                "title": "Physical Security Perimeters",
+                "points": [
+                    "Define secure boundaries like walls, fences, gates.",
+                    "Protect buildings and data centers.",
+                    "Prevent unauthorized entry.",
+                    "Use barriers and signage.",
+                    "Regularly inspect perimeter security."
+                ]
+            },
+            {
+                "id": "A.7.2",
+                "title": "Physical Entry Controls",
+                "points": [
+                    "Use ID cards, biometrics, or keys.",
+                    "Maintain visitor logs.",
+                    "Restrict entry to authorized staff only.",
+                    "Monitor entrances and exits.",
+                    "Prevent tailgating."
+                ]
+            },
+            {
+                "id": "A.7.3",
+                "title": "Securing Offices, Rooms and Facilities",
+                "points": [
+                    "Lock rooms when unattended.",
+                    "Use access restrictions for sensitive areas.",
+                    "Separate public and secure zones.",
+                    "Protect windows and doors.",
+                    "Maintain surveillance if required."
+                ]
+            },
+            {
+                "id": "A.7.4",
+                "title": "Physical Security Monitoring",
+                "points": [
+                    "Install CCTV cameras.",
+                    "Use alarm systems.",
+                    "Monitor security logs.",
+                    "Detect unauthorized access.",
+                    "Review footage regularly."
+                ]
+            },
+            {
+                "id": "A.7.5",
+                "title": "Protecting Against Physical & Environmental Threats",
+                "points": [
+                    "Fire detection and suppression.",
+                    "Flood and earthquake precautions.",
+                    "Temperature and humidity control.",
+                    "Smoke detectors and extinguishers.",
+                    "Disaster preparedness."
+                ]
+            },
+            {
+                "id": "A.7.6",
+                "title": "Working in Secure Areas",
+                "points": [
+                    "Limit activities in server rooms.",
+                    "Escort visitors.",
+                    "No food or drinks near equipment.",
+                    "Enforce clean desk rules.",
+                    "Follow strict procedures."
+                ]
+            },
+            {
+                "id": "A.7.7",
+                "title": "Clear Desk and Clear Screen",
+                "points": [
+                    "Lock computers when away.",
+                    "Remove sensitive papers.",
+                    "Avoid visible passwords.",
+                    "Secure whiteboards.",
+                    "Reduce information exposure."
+                ]
+            },
+            {
+                "id": "A.7.8",
+                "title": "Equipment Siting and Protection",
+                "points": [
+                    "Place servers in secure racks.",
+                    "Avoid public visibility.",
+                    "Protect from dust and heat.",
+                    "Ensure stable power supply.",
+                    "Reduce accidental damage."
+                ]
+            },
+            {
+                "id": "A.7.9",
+                "title": "Security of Assets Off-Premises",
+                "points": [
+                    "Protect laptops and mobiles.",
+                    "Use encryption.",
+                    "Avoid public Wi-Fi risks.",
+                    "Report loss immediately.",
+                    "Apply remote wipe if needed."
+                ]
+            },
+            {
+                "id": "A.7.10",
+                "title": "Storage Media",
+                "points": [
+                    "Secure USBs and disks.",
+                    "Restrict access.",
+                    "Encrypt sensitive media.",
+                    "Track movements.",
+                    "Avoid unauthorized copying."
+                ]
+            },
+            {
+                "id": "A.7.11",
+                "title": "Supporting Utilities",
+                "points": [
+                    "Provide UPS and generators.",
+                    "Stable internet connectivity.",
+                    "Backup power supply.",
+                    "Regular maintenance.",
+                    "Avoid downtime risks."
+                ]
+            },
+            {
+                "id": "A.7.12",
+                "title": "Cabling Security",
+                "points": [
+                    "Hide network cables.",
+                    "Protect from damage.",
+                    "Avoid interception.",
+                    "Label clearly.",
+                    "Restrict access areas."
+                ]
+            },
+            {
+                "id": "A.7.13",
+                "title": "Equipment Maintenance",
+                "points": [
+                    "Regular servicing.",
+                    "Authorized technicians only.",
+                    "Maintain logs.",
+                    "Prevent unexpected failures.",
+                    "Ensure warranty compliance."
+                ]
+            },
+            {
+                "id": "A.7.14",
+                "title": "Secure Disposal or Re-use of Equipment",
+                "points": [
+                    "Wipe hard disks.",
+                    "Destroy storage devices.",
+                    "Remove company data.",
+                    "Follow disposal policy.",
+                    "Prevent data leakage."
+                ]
+            }
+        ],
+        "3": [
+            {
+                "id": "A.8.1",
+                "title": "User Endpoint Devices",
+                "points": [
+                    "Secure laptops and desktops.",
+                    "Install antivirus.",
+                    "Enforce device policies.",
+                    "Disable unused ports.",
+                    "Apply updates."
+                ]
+            },
+            {
+                "id": "A.8.2",
+                "title": "Privileged Access Rights",
+                "points": [
+                    "Limit admin access.",
+                    "Approvals required.",
+                    "Monitor usage.",
+                    "Periodic review.",
+                    "Remove unused rights."
+                ]
+            },
+            {
+                "id": "A.8.3",
+                "title": "Information Access Restriction",
+                "points": [
+                    "Role-based access.",
+                    "Need-to-know principle.",
+                    "Avoid excessive permissions.",
+                    "Regular audits.",
+                    "Prevent misuse."
+                ]
+            },
+            {
+                "id": "A.8.4",
+                "title": "Access to Source Code",
+                "points": [
+                    "Restrict developers only.",
+                    "Version control systems.",
+                    "Approval process.",
+                    "Prevent tampering.",
+                    "Maintain logs."
+                ]
+            },
+            {
+                "id": "A.8.5",
+                "title": "Secure Authentication",
+                "points": [
+                    "Strong passwords.",
+                    "Multi-factor authentication.",
+                    "Lockout policies.",
+                    "Secure credential storage.",
+                    "Prevent brute force."
+                ]
+            },
+            {
+                "id": "A.8.6",
+                "title": "Capacity Management",
+                "points": [
+                    "Monitor system load.",
+                    "Plan upgrades.",
+                    "Prevent overload.",
+                    "Ensure performance.",
+                    "Avoid downtime."
+                ]
+            },
+            {
+                "id": "A.8.7",
+                "title": "Protection Against Malware",
+                "points": [
+                    "Antivirus tools.",
+                    "Regular scans.",
+                    "Email filtering.",
+                    "Update signatures.",
+                    "User awareness."
+                ]
+            },
+            {
+                "id": "A.8.8",
+                "title": "Management of Technical Vulnerabilities",
+                "points": [
+                    "Patch management.",
+                    "Vulnerability scans.",
+                    "Risk prioritization.",
+                    "Timely updates.",
+                    "Reduce exploits."
+                ]
+            },
+            {
+                "id": "A.8.9",
+                "title": "Configuration Management",
+                "points": [
+                    "Standard configurations.",
+                    "Avoid misconfigurations.",
+                    "Baseline settings.",
+                    "Document changes.",
+                    "Maintain consistency."
+                ]
+            },
+            {
+                "id": "A.8.10",
+                "title": "Information Deletion",
+                "points": [
+                    "Secure erase methods.",
+                    "Follow retention rules.",
+                    "Avoid recovery risk.",
+                    "Use certified tools.",
+                    "Compliance support."
+                ]
+            },
+            {
+                "id": "A.8.11",
+                "title": "Data Masking",
+                "points": [
+                    "Hide sensitive data.",
+                    "Use in testing.",
+                    "Prevent exposure.",
+                    "Apply anonymization.",
+                    "Protect privacy."
+                ]
+            },
+            {
+                "id": "A.8.12",
+                "title": "Data Leakage Prevention",
+                "points": [
+                    "Monitor transfers.",
+                    "Block unauthorized uploads.",
+                    "Email filters.",
+                    "Endpoint controls.",
+                    "Prevent data exfiltration."
+                ]
+            },
+            {
+                "id": "A.8.13",
+                "title": "Backup",
+                "points": [
+                    "Regular backups.",
+                    "Off-site storage.",
+                    "Encryption.",
+                    "Restore testing.",
+                    "Business continuity."
+                ]
+            },
+            {
+                "id": "A.8.14",
+                "title": "Redundancy of Information Processing Facilities",
+                "points": [
+                    "Duplicate systems.",
+                    "Failover mechanisms.",
+                    "High availability.",
+                    "Reduce downtime.",
+                    "Reliability."
+                ]
+            },
+            {
+                "id": "A.8.15",
+                "title": "Logging",
+                "points": [
+                    "Record system events.",
+                    "Monitor user actions.",
+                    "Detect anomalies.",
+                    "Retain logs.",
+                    "Support investigations."
+                ]
+            },
+            {
+                "id": "A.8.16",
+                "title": "Monitoring Activities",
+                "points": [
+                    "Real-time monitoring.",
+                    "Alert mechanisms.",
+                    "SIEM tools.",
+                    "Incident detection.",
+                    "Continuous review."
+                ]
+            },
+            {
+                "id": "A.8.17",
+                "title": "Clock Synchronization",
+                "points": [
+                    "Align system time.",
+                    "Accurate logs.",
+                    "Prevent confusion.",
+                    "Use NTP servers.",
+                    "Audit reliability."
+                ]
+            },
+            {
+                "id": "A.8.18",
+                "title": "Use of Privileged Utility Programs",
+                "points": [
+                    "Restrict powerful tools.",
+                    "Approval needed.",
+                    "Monitor usage.",
+                    "Avoid misuse.",
+                    "Audit trails."
+                ]
+            },
+            {
+                "id": "A.8.19",
+                "title": "Installation of Software on Operational Systems",
+                "points": [
+                    "Authorized software only.",
+                    "License compliance.",
+                    "Avoid malware.",
+                    "Approval process.",
+                    "Inventory tracking."
+                ]
+            },
+            {
+                "id": "A.8.20",
+                "title": "Network Security",
+                "points": [
+                    "Firewalls.",
+                    "IDS/IPS.",
+                    "Secure routing.",
+                    "Traffic control.",
+                    "Prevent intrusions."
+                ]
+            },
+            {
+                "id": "A.8.21",
+                "title": "Security of Network Services",
+                "points": [
+                    "Secure protocols.",
+                    "Vendor agreements.",
+                    "Service monitoring.",
+                    "Encryption.",
+                    "Availability assurance."
+                ]
+            },
+            {
+                "id": "A.8.22",
+                "title": "Segregation of Networks",
+                "points": [
+                    "Separate VLANs.",
+                    "Isolate critical systems.",
+                    "Limit spread of attacks.",
+                    "Control traffic.",
+                    "Improve security."
+                ]
+            },
+            {
+                "id": "A.8.23",
+                "title": "Web Filtering",
+                "points": [
+                    "Block malicious sites.",
+                    "Control browsing.",
+                    "Reduce phishing.",
+                    "Policy enforcement.",
+                    "User safety."
+                ]
+            },
+            {
+                "id": "A.8.24",
+                "title": "Use of Cryptography",
+                "points": [
+                    "Encrypt sensitive data.",
+                    "Key management.",
+                    "Compliance standards.",
+                    "Protect confidentiality.",
+                    "Secure communication."
+                ]
+            },
+            {
+                "id": "A.8.25",
+                "title": "Secure Development Life Cycle",
+                "points": [
+                    "Security in SDLC.",
+                    "Code reviews.",
+                    "Testing phases.",
+                    "Reduce vulnerabilities.",
+                    "Documentation."
+                ]
+            },
+            {
+                "id": "A.8.26",
+                "title": "Application Security Requirements",
+                "points": [
+                    "Define security needs.",
+                    "Input validation.",
+                    "Access controls.",
+                    "Compliance.",
+                    "Risk reduction."
+                ]
+            },
+            {
+                "id": "A.8.27",
+                "title": "Secure System Architecture",
+                "points": [
+                    "Layered defense.",
+                    "Zero trust design.",
+                    "Scalability.",
+                    "Risk isolation.",
+                    "Resilience."
+                ]
+            },
+            {
+                "id": "A.8.28",
+                "title": "Secure Coding",
+                "points": [
+                    "Avoid OWASP risks.",
+                    "Input sanitization.",
+                    "Error handling.",
+                    "Peer reviews.",
+                    "Quality code."
+                ]
+            },
+            {
+                "id": "A.8.29",
+                "title": "Security Testing in Development",
+                "points": [
+                    "Penetration testing.",
+                    "Vulnerability scans.",
+                    "QA validation.",
+                    "Bug tracking.",
+                    "Continuous testing."
+                ]
+            },
+            {
+                "id": "A.8.30",
+                "title": "Outsourced Development",
+                "points": [
+                    "Vendor agreements.",
+                    "NDA enforcement.",
+                    "Code ownership.",
+                    "Security clauses.",
+                    "Monitoring."
+                ]
+            },
+            {
+                "id": "A.8.31",
+                "title": "Separation of Development, Test and Production",
+                "points": [
+                    "Avoid data leaks.",
+                    "Controlled deployments.",
+                    "Access restrictions.",
+                    "Testing safety.",
+                    "Stability."
+                ]
+            },
+            {
+                "id": "A.8.32",
+                "title": "Change Management",
+                "points": [
+                    "Approval workflows.",
+                    "Impact analysis.",
+                    "Documentation.",
+                    "Rollback plans.",
+                    "Prevent disruptions."
+                ]
+            },
+            {
+                "id": "A.8.33",
+                "title": "Test Information",
+                "points": [
+                    "Use dummy data.",
+                    "Protect real data.",
+                    "Mask sensitive info.",
+                    "Access control.",
+                    "Compliance."
+                ]
+            },
+            {
+                "id": "A.8.34",
+                "title": "Protection of Information Systems During Audit Testing",
+                "points": [
+                    "Avoid disruption.",
+                    "Controlled testing.",
+                    "Authorized access.",
+                    "Logging.",
+                    "Maintain integrity."
+                ]
+            }
+        ]
+    }
+}

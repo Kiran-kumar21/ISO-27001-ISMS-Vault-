@@ -1,0 +1,385 @@
+[
+    {
+        "name": "Unauthorized access to customer database",
+        "l": 4,
+        "i": 5,
+        "controls": [
+            "A.5.15",
+            "A.5.17",
+            "A.8.24"
+        ],
+        "explanation": "Unauthorized access to the customer database can occur due to weak authentication, poor access controls, or compromised credentials. Attackers may exploit vulnerabilities in applications or databases to retrieve sensitive customer information. This can lead to exposure of personal data such as names, addresses, financial details, or login credentials. The breach may result in financial losses, legal penalties, and reputational damage. It also reduces customer trust and may require costly incident response and notification procedures.",
+        "solutions": [
+            "Implement role-based access control (RBAC) with least privilege principle.",
+            "Enforce multi-factor authentication for database access.",
+            "Use strong password policy and regular credential rotation.",
+            "Encrypt data at rest and in transit.",
+            "Conduct regular vulnerability assessments and penetration testing.",
+            "Enable database activity monitoring and logging.",
+            "Restrict database access through firewall rules and network segmentation."
+        ]
+    },
+    {
+        "name": "Ransomware attack on servers",
+        "l": 4,
+        "i": 4,
+        "controls": [
+            "A.8.7",
+            "A.8.13",
+            "A.8.16"
+        ],
+        "explanation": "A ransomware attack on servers can encrypt critical business data and make systems inaccessible. Attackers typically demand payment in exchange for a decryption key, often in cryptocurrency. Such an attack can halt operations, disrupt services, and cause significant downtime. Recovery may require restoring from backups, which can be time consuming and expensive. If backups are unavailable or compromised, permanent data loss may occur.",
+        "solutions": [
+            "Maintain regular offline and immutable backups.",
+            "Deploy endpoint detection and response solutions.",
+            "Keep all systems and applications patched.",
+            "Restrict administrative privileges.",
+            "Implement network segmentation to limit spread.",
+            "Conduct regular phishing awareness training.",
+            "Develop and test an incident response plan."
+        ]
+    },
+    {
+        "name": "Phishing attack on employees",
+        "l": 5,
+        "i": 3,
+        "controls": [
+            "A.6.3",
+            "A.5.14",
+            "A.8.7"
+        ],
+        "explanation": "Phishing attacks target employees through deceptive emails, messages, or fake websites to steal credentials or install malware. Employees may unknowingly provide sensitive information such as passwords or financial details. Successful phishing can give attackers access to internal systems and confidential data. It can also lead to financial fraud, business email compromise, or further malware infections. Continuous awareness training and email filtering are essential to reduce this risk.",
+        "solutions": [
+            "Conduct periodic phishing simulation exercises.",
+            "Provide security awareness training.",
+            "Deploy advanced email filtering solutions.",
+            "Enable multi-factor authentication on critical systems.",
+            "Block malicious domains and URLs at DNS level.",
+            "Implement email authentication protocols like SPF, DKIM, and DMARC.",
+            "Establish a clear reporting mechanism for suspicious emails."
+        ]
+    },
+    {
+        "name": "Insider data theft",
+        "l": 3,
+        "i": 4,
+        "controls": [
+            "A.5.18",
+            "A.8.15"
+        ],
+        "explanation": "Insider data theft occurs when employees or contractors intentionally steal confidential information. This may involve copying sensitive files, sharing trade secrets, or selling customer data. Insiders often have legitimate access, making detection more difficult. Such actions can cause financial loss, competitive disadvantage, and legal consequences. Strong monitoring, role-based access, and background verification help mitigate this threat.",
+        "solutions": [
+            "Enforce least privilege access controls.",
+            "Monitor user activity with logging tools.",
+            "Implement data loss prevention solutions.",
+            "Conduct background verification for employees.",
+            "Restrict access to sensitive data based on job roles.",
+            "Use encryption for sensitive files.",
+            "Revoke access immediately upon employee exit."
+        ]
+    },
+    {
+        "name": "Weak password policy",
+        "l": 4,
+        "i": 4,
+        "controls": [
+            "A.5.17",
+            "A.5.15"
+        ],
+        "explanation": "A weak password policy allows users to create simple, predictable, or reused passwords. This increases the risk of brute force attacks, credential stuffing, and unauthorized access. Without proper complexity requirements or multi-factor authentication, systems become easy targets. Compromised accounts can lead to data breaches and system misuse. Enforcing strong password standards and periodic reviews is essential for security.",
+        "solutions": [
+            "Enforce minimum password complexity requirements.",
+            "Mandate periodic password changes.",
+            "Implement account lockout after failed attempts.",
+            "Enforce multi-factor authentication.",
+            "Prevent password reuse through history tracking.",
+            "Use centralized identity management systems.",
+            "Conduct regular audits of user accounts."
+        ]
+    },
+    {
+        "name": "Loss of backup data",
+        "l": 3,
+        "i": 5,
+        "controls": [
+            "A.8.13",
+            "A.5.30"
+        ],
+        "explanation": "Loss of backup data can occur due to hardware failure, mismanagement, or cyberattacks targeting backup systems. Without reliable backups, recovery from incidents like ransomware or accidental deletion becomes difficult. Critical business operations may be delayed or permanently disrupted. Data loss can also lead to regulatory non-compliance and financial penalties. Regular testing and secure storage of backups are necessary to ensure availability.",
+        "solutions": [
+            "Store backups in multiple secure locations.",
+            "Maintain offline and cloud-based backup copies.",
+            "Test backup restoration regularly.",
+            "Encrypt backup files.",
+            "Implement access control on backup systems.",
+            "Monitor backup job status daily.",
+            "Use automated backup solutions with alerts."
+        ]
+    },
+    {
+        "name": "Cloud service outage",
+        "l": 3,
+        "i": 4,
+        "controls": [
+            "A.5.23",
+            "A.5.30"
+        ],
+        "explanation": "A cloud service outage can disrupt access to hosted applications, data, and services. Such outages may be caused by provider issues, cyberattacks, or infrastructure failures. Businesses relying heavily on cloud platforms may face operational downtime. This can affect customer service, productivity, and revenue generation. Having redundancy and a disaster recovery strategy reduces the impact of such events.",
+        "solutions": [
+            "Choose cloud providers with strong SLA commitments.",
+            "Implement multi-region deployment.",
+            "Maintain local failover systems.",
+            "Regularly test disaster recovery plans.",
+            "Use load balancing across regions.",
+            "Monitor cloud service health continuously.",
+            "Maintain offline copies of critical data."
+        ]
+    },
+    {
+        "name": "Unpatched software vulnerabilities",
+        "l": 4,
+        "i": 4,
+        "controls": [
+            "A.8.8",
+            "A.8.9"
+        ],
+        "explanation": "Unpatched software vulnerabilities expose systems to known exploits and attacks. Attackers often scan for outdated software to gain unauthorized access. Failure to apply security updates increases the risk of malware infection and data breaches. Exploitation can compromise system integrity and confidentiality. A structured patch management process is necessary to minimize exposure.",
+        "solutions": [
+            "Implement formal patch management process.",
+            "Maintain updated asset inventory.",
+            "Schedule regular vulnerability scanning.",
+            "Apply security updates promptly.",
+            "Prioritize patches based on risk severity.",
+            "Test patches in staging before production.",
+            "Automate patch deployment where possible."
+        ]
+    },
+    {
+        "name": "DDoS attack on website",
+        "l": 4,
+        "i": 4,
+        "controls": [
+            "A.8.20",
+            "A.8.16"
+        ],
+        "explanation": "A Distributed Denial of Service attack floods a website with excessive traffic to make it unavailable. This can prevent legitimate users from accessing services. Prolonged downtime affects customer satisfaction and brand reputation. In some cases, DDoS attacks are used as a distraction for other malicious activities. Implementing traffic filtering and scalable infrastructure helps mitigate this risk.",
+        "solutions": [
+            "Use DDoS protection services.",
+            "Deploy web application firewall.",
+            "Implement traffic rate limiting.",
+            "Use content delivery networks.",
+            "Monitor traffic anomalies in real time.",
+            "Maintain scalable hosting infrastructure.",
+            "Establish incident response procedures for DDoS events."
+        ]
+    },
+    {
+        "name": "Theft of company laptops",
+        "l": 3,
+        "i": 3,
+        "controls": [
+            "A.7.9",
+            "A.8.1"
+        ],
+        "explanation": "Theft of company laptops can result in exposure of sensitive corporate data. If devices are not encrypted, stored information can be easily accessed. Stolen laptops may also contain saved credentials or confidential documents. This can lead to data breaches and regulatory penalties. Implementing device encryption and remote wipe capabilities reduces potential damage.",
+        "solutions": [
+            "Encrypt all company devices.",
+            "Enable remote wipe capability.",
+            "Use strong login authentication.",
+            "Install endpoint protection software.",
+            "Maintain asset tracking inventory.",
+            "Restrict USB and external storage access.",
+            "Educate employees on physical security practices."
+        ]
+    },
+    {
+        "name": "Physical break-in to server room",
+        "l": 2,
+        "i": 5,
+        "controls": [
+            "A.7.2",
+            "A.7.4"
+        ],
+        "explanation": "A physical break-in to the server room can allow unauthorized individuals to access or damage critical hardware. Attackers may steal equipment, tamper with systems, or disrupt operations. Physical access can bypass many logical security controls. This may result in data loss, service downtime, or sabotage. Strong physical security controls such as access badges and surveillance are necessary.",
+        "solutions": [
+            "Install access control systems.",
+            "Use CCTV surveillance.",
+            "Maintain visitor logs.",
+            "Restrict access to authorized personnel only.",
+            "Install intrusion detection alarms.",
+            "Secure server racks with locks.",
+            "Conduct regular physical security audits."
+        ]
+    },
+    {
+        "name": "Data leakage via USB devices",
+        "l": 3,
+        "i": 4,
+        "controls": [
+            "A.8.12",
+            "A.5.10"
+        ],
+        "explanation": "Data leakage via USB devices occurs when employees copy sensitive data onto removable storage. This can be intentional or accidental. Portable devices are easily lost or stolen, increasing the risk of exposure. Unauthorized transfer of data may violate company policies and regulations. Restricting USB access and implementing data loss prevention controls can reduce this threat.",
+        "solutions": [
+            "Disable USB ports where not required.",
+            "Implement data loss prevention solutions.",
+            "Encrypt sensitive data files.",
+            "Monitor removable device activity.",
+            "Enforce strict acceptable use policy.",
+            "Conduct periodic compliance checks.",
+            "Provide employee awareness training."
+        ]
+    },
+    {
+        "name": "Social engineering attack",
+        "l": 4,
+        "i": 3,
+        "controls": [
+            "A.6.3",
+            "A.5.14"
+        ],
+        "explanation": "Social engineering attacks manipulate individuals into revealing confidential information or granting access. Attackers may impersonate trusted persons or create urgent scenarios. These attacks exploit human psychology rather than technical vulnerabilities. Successful incidents can lead to unauthorized access, fraud, or data breaches. Awareness training and verification procedures help defend against such tactics.",
+        "solutions": [
+            "Conduct security awareness training.",
+            "Establish identity verification procedures.",
+            "Simulate social engineering tests.",
+            "Implement clear communication policies.",
+            "Limit publicly available employee information.",
+            "Encourage reporting of suspicious activities.",
+            "Enforce multi-factor authentication."
+        ]
+    },
+    {
+        "name": "Third-party vendor breach",
+        "l": 3,
+        "i": 5,
+        "controls": [
+            "A.5.19",
+            "A.5.20"
+        ],
+        "explanation": "A third-party vendor breach occurs when a service provider’s systems are compromised. Since vendors often have access to company data or networks, their breach can directly impact the organization. Weak security practices at the vendor level increase exposure. Such incidents can lead to data leakage and operational disruption. Vendor risk assessments and contractual security requirements are essential.",
+        "solutions": [
+            "Conduct vendor risk assessments.",
+            "Include security clauses in contracts.",
+            "Monitor vendor compliance regularly.",
+            "Restrict vendor access to minimum required.",
+            "Require vendors to follow security standards.",
+            "Review vendor audit reports.",
+            "Establish incident notification requirements."
+        ]
+    },
+    {
+        "name": "Misconfiguration of firewall",
+        "l": 3,
+        "i": 4,
+        "controls": [
+            "A.8.20",
+            "A.8.9"
+        ],
+        "explanation": "Misconfiguration of a firewall can expose internal systems to unauthorized external access. Incorrect rules may allow unwanted traffic or block legitimate services. This can create security gaps that attackers exploit. Poorly configured firewalls reduce the effectiveness of network security controls. Regular configuration reviews and audits are necessary to ensure proper protection.",
+        "solutions": [
+            "Perform regular firewall rule reviews.",
+            "Implement change management process.",
+            "Conduct configuration audits.",
+            "Apply principle of least privilege for network access.",
+            "Use automated configuration monitoring tools.",
+            "Maintain documented network architecture.",
+            "Test firewall rules after changes."
+        ]
+    },
+    {
+        "name": "Accidental deletion of critical data",
+        "l": 3,
+        "i": 4,
+        "controls": [
+            "A.8.13",
+            "A.8.32"
+        ],
+        "explanation": "Accidental deletion of critical data can occur due to human error or system malfunction. Important files or databases may be permanently removed if backups are not available. This can disrupt business operations and decision making. Recovery efforts may be costly and time consuming. Implementing access restrictions and reliable backup systems reduces the likelihood of permanent loss.",
+        "solutions": [
+            "Maintain frequent backups.",
+            "Enable file versioning.",
+            "Restrict delete permissions.",
+            "Implement change approval processes.",
+            "Train employees on data handling.",
+            "Monitor system logs.",
+            "Test restoration procedures periodically."
+        ]
+    },
+    {
+        "name": "Failure of power supply",
+        "l": 2,
+        "i": 4,
+        "controls": [
+            "A.7.11",
+            "A.5.30"
+        ],
+        "explanation": "Failure of power supply can cause sudden shutdown of servers and network devices. This may lead to data corruption or hardware damage. Prolonged outages disrupt business continuity and service availability. Critical systems may become inaccessible until power is restored. Uninterruptible power supplies and backup generators are important preventive measures.",
+        "solutions": [
+            "Install uninterruptible power supply systems.",
+            "Use backup generators.",
+            "Perform regular maintenance checks.",
+            "Monitor power quality.",
+            "Implement redundant power feeds.",
+            "Test failover systems periodically.",
+            "Develop business continuity plan."
+        ]
+    },
+    {
+        "name": "Malware via email attachments",
+        "l": 4,
+        "i": 3,
+        "controls": [
+            "A.8.7",
+            "A.8.23"
+        ],
+        "explanation": "Malware can be introduced through malicious email attachments disguised as legitimate files. When opened, the malware may infect systems and spread across the network. This can result in data theft, ransomware deployment, or system disruption. Email-based malware often bypasses users through social engineering techniques. Advanced email filtering and user awareness reduce this risk.",
+        "solutions": [
+            "Use advanced email security gateway.",
+            "Block executable attachments.",
+            "Enable real-time antivirus scanning.",
+            "Keep systems patched.",
+            "Conduct employee awareness training.",
+            "Implement sandboxing for attachments.",
+            "Restrict macro execution in documents."
+        ]
+    },
+    {
+        "name": "Lack of logging and monitoring",
+        "l": 3,
+        "i": 4,
+        "controls": [
+            "A.8.15",
+            "A.8.16"
+        ],
+        "explanation": "Lack of logging and monitoring prevents timely detection of suspicious activities. Security incidents may go unnoticed for long periods. Without logs, investigation and forensic analysis become difficult. This increases the impact and duration of breaches. Implementing centralized logging and continuous monitoring strengthens incident response capabilities.",
+        "solutions": [
+            "Enable centralized logging system.",
+            "Implement security information and event management solution.",
+            "Define log retention policy.",
+            "Monitor logs regularly.",
+            "Configure real-time alerts.",
+            "Conduct periodic log reviews.",
+            "Test incident detection capabilities."
+        ]
+    },
+    {
+        "name": "Non-compliance with legal requirements",
+        "l": 2,
+        "i": 5,
+        "controls": [
+            "A.5.31",
+            "A.5.34"
+        ],
+        "explanation": "Non-compliance with legal and regulatory requirements can lead to fines, penalties, and legal action. Failure to meet data protection laws may expose the organization to lawsuits. Regulatory audits may identify gaps in security controls. Non-compliance can also damage reputation and stakeholder trust. Maintaining updated policies and compliance reviews is essential for risk management.",
+        "solutions": [
+            "Identify applicable legal and regulatory requirements.",
+            "Conduct regular compliance audits.",
+            "Develop documented policies and procedures.",
+            "Assign compliance responsibilities.",
+            "Maintain evidence of control implementation.",
+            "Provide employee compliance training.",
+            "Engage external auditors when required."
+        ]
+    }
+]

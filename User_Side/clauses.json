@@ -1,0 +1,149 @@
+[
+    {
+        "id": 1,
+        "title": "Scope",
+        "text": "Defines the boundaries of the Information Security Management System (ISMS).",
+        "points": [
+            "Specifies which departments, locations, systems, or processes are included.",
+            "Can cover the whole company or only a part (for example, only IT department).",
+            "Must clearly state exclusions and reasons.",
+            "Used by auditors to understand certification limits.",
+            "Prevents confusion about what is protected.",
+            "Should align with business objectives.",
+            "Must be documented and approved by management."
+        ]
+    },
+    {
+        "id": 2,
+        "title": "Normative References",
+        "text": "Shows which other ISO standards are officially linked.",
+        "points": [
+            "Mainly references ISO/IEC 27000 (vocabulary standard).",
+            "Ensures consistent terminology across organizations.",
+            "Not an action clause; no implementation steps.",
+            "Helps auditors and companies interpret requirements correctly.",
+            "Maintains global standard alignment.",
+            "Avoids different meanings of the same term.",
+            "Acts like a “reference book” section."
+        ]
+    },
+    {
+        "id": 3,
+        "title": "Terms and Definitions",
+        "text": "Provides official meanings of important words.",
+        "points": [
+            "Includes definitions such as Asset, Risk, Control, Incident, Confidentiality, Integrity, Availability.",
+            "Reduces miscommunication.",
+            "Ensures legal and audit clarity.",
+            "Important for documentation writing.",
+            "Aligns all departments with the same language.",
+            "Supports training and awareness.",
+            "Prevents policy misinterpretation."
+        ]
+    },
+    {
+        "id": 4,
+        "title": "Context of the Organization",
+        "text": "Understand the organization and its environment before applying security.",
+        "points": [
+            "Identify internal issues (culture, technology, staff skills).",
+            "Identify external issues (laws, competitors, market trends).",
+            "Determine interested parties like customers, regulators, suppliers.",
+            "Understand their expectations and requirements.",
+            "Define ISMS scope based on this context.",
+            "Map business processes to security needs.",
+            "Consider legal, financial, and operational risks.",
+            "Document findings formally."
+        ]
+    },
+    {
+        "id": 5,
+        "title": "Leadership",
+        "text": "Ensures top management is actively involved.",
+        "points": [
+            "Management must approve Information Security Policy.",
+            "Assign roles and responsibilities clearly.",
+            "Provide budget, tools, and manpower.",
+            "Promote security awareness culture.",
+            "Integrate ISMS into business strategy.",
+            "Support continuous improvement.",
+            "Demonstrate commitment during audits.",
+            "Remove obstacles to implementation."
+        ]
+    },
+    {
+        "id": 6,
+        "title": "Planning",
+        "text": "Plan actions to handle risks and achieve objectives.",
+        "points": [
+            "Conduct Risk Assessment (identify threats and vulnerabilities).",
+            "Perform Risk Treatment (decide reduce, avoid, transfer, accept).",
+            "Define Security Objectives (measurable goals).",
+            "Choose Annex A controls based on risk results.",
+            "Prepare Statement of Applicability (SoA).",
+            "Consider opportunities for improvement.",
+            "Align plans with company mission.",
+            "Update plans periodically"
+        ]
+    },
+    {
+        "id": 7,
+        "title": "Support",
+        "text": "Provide resources and support to run ISMS effectively.",
+        "points": [
+            "Allocate human resources and budget.",
+            "Ensure employee competence and certifications.",
+            "Conduct training and awareness programs.",
+            "Manage internal and external communication.",
+            "Maintain documented information like policies and procedures.",
+            "Control document versions.",
+            "Provide necessary infrastructure and tools.",
+            "Encourage employee participation."
+        ]
+    },
+    {
+        "id": 8,
+        "title": "Operation",
+        "text": "Execute the plans and controls in real work.",
+        "points": [
+            "Implement risk treatment plans.",
+            "Apply selected Annex A controls.",
+            "Manage operational processes securely.",
+            "Control outsourced activities and vendors.",
+            "Maintain change management.",
+            "Handle incidents using defined procedures.",
+            "Ensure daily compliance with policies.",
+            "Record operational evidence."
+        ]
+    },
+    {
+        "id": 9,
+        "title": "Performance Evaluation",
+        "text": "Measure how well ISMS is working.",
+        "points": [
+            "Define metrics and KPIs (Key Performance Indicators).",
+            "Conduct internal audits at planned intervals.",
+            "Perform management review meetings.",
+            "Evaluate compliance with policies and laws.",
+            "Analyze logs and incident reports.",
+            "Identify weaknesses and gaps.",
+            "Maintain audit records.",
+            "Ensure transparency and accountability."
+        ]
+    },
+    {
+        "id": 10,
+        "title": "Improvement",
+        "text": "Continuously enhance the ISMS.",
+        "points": [
+            "Handle non-conformities (failures or audit findings).",
+            "Take corrective actions.",
+            "Prevent recurrence of issues.",
+            "Update policies and controls.",
+            "Learn from incidents and feedback.",
+            "Encourage innovation in security practices.",
+            "Maintain long-term resilience.",
+            "Promote continuous improvement culture."
+        ]
+    }
+]

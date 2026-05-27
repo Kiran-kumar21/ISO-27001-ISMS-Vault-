@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISO 27001: ISMS Interactive Guide & Enforcement Monitor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        /* Sidebar Navigation Styles */
+        .nav-item.active {
+            background-color: #e2e8f0;
+            border-right: 4px solid #3b82f6;
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        /* Chart Container (Shared) */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        /* Card Hover Effects */
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* --- Styles from Index5 (Enforcement Monitor) --- */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        .active-tab {
+            border-bottom: 3px solid #d97706;
+            /* Amber-600 */
+            color: #1c1917;
+            /* Stone-900 */
+            font-weight: 600;
+        }
+
+        .inactive-tab {
+            border-bottom: 3px solid transparent;
+            color: #78716c;
+            /* Stone-500 */
+        }
+
+        .inactive-tab:hover {
+            color: #44403c;
+            /* Stone-700 */
+            border-bottom: 3px solid #e7e5e4;
+            /* Stone-200 */
+        }
+
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #d97706;
+            cursor: pointer;
+            margin-top: -6px;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #e7e5e4;
+            border-radius: 2px;
+        }
+
+        /* Form Styles */
+        .form-radio:checked {
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+        }
+
+        .progress-bar-fill {
+            transition: width 0.3s ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="h-screen flex flex-col md:flex-row overflow-hidden">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-full md:w-64 bg-white border-r border-slate-200 flex flex-col z-20 shadow-sm flex-shrink-0">
+        <div class="p-6 border-b border-slate-100 bg-slate-50">
+            <h1 class="text-xl font-bold text-slate-800 tracking-tight">ISO 27001</h1>
+            <p class="text-xs text-slate-500 mt-1">Compliance & Security</p>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4">
+            <button onclick="navigate('overview')" id="nav-overview"
+                class="nav-item active w-full text-left px-6 py-3 text-sm text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3">
+                <span>&#128202;</span> Standard Overview
+            </button>
+            <button onclick="navigate('clauses')" id="nav-clauses"
+                class="nav-item w-full text-left px-6 py-3 text-sm text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3">
+                <span>&#128220;</span> Mandatory Clauses
+            </button>
+            <button onclick="navigate('controls')" id="nav-controls"
+                class="nav-item w-full text-left px-6 py-3 text-sm text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3">
+                <span>&#128736;</span> Annex A Controls
+            </button>
+            <button onclick="navigate('risks')" id="nav-risks"
+                class="nav-item w-full text-left px-6 py-3 text-sm text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3">
+                <span>&#9888;</span> Risk Scenarios
+            </button>
+
+            <button onclick="navigate('solutions')" id="nav-solutions"
+                class="nav-item w-full text-left px-6 py-3 text-sm text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-3">
+                <span>&#10004;</span> Solutions & Roadmap
+            </button>
+        </nav>
+        <div class="p-4 border-t border-slate-100">
+            <a href="/logout"
+                class="block w-full py-2 px-4 bg-red-50 text-red-600 text-sm font-semibold rounded hover:bg-red-100 transition-colors text-center border border-red-100">
+                Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto bg-slate-50/50 relative p-4 md:p-8" id="main-content">
+
+        <!-- View: Overview -->
+        <section id="view-overview" class="fade-in space-y-6 max-w-6xl mx-auto">
+            <div class="mb-8 bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">The Gold Standard of Information Security</h2>
+                <p class="text-slate-600 leading-relaxed text-lg mb-4">
+                    ISO/IEC 27001 is the world's best-known standard for Information Security Management Systems (ISMS).
+                    It defines the requirements an ISMS must meet to protect sensitive assets through a systematic,
+                    risk-based approach.
+                </p>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-800 ml-1">The CIA Triad (Core Principles)</h3>
+            <p class="text-sm text-slate-500 ml-1 mb-4">Click cards to explore common failure scenarios.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div onclick="updateTriad('confidentiality')"
+                    class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 cursor-pointer card-hover group border-l-4 border-l-blue-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-blue-600 transition-colors">
+                            Confidentiality</h3>
+                        <span class="text-2xl opacity-50">&#128274;</span>
+                    </div>
+                    <p class="text-sm text-slate-500">Click to learn more.</p>
+                </div>
+                <div onclick="updateTriad('integrity')"
+                    class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 cursor-pointer card-hover group border-l-4 border-l-emerald-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-emerald-600 transition-colors">
+                            Integrity</h3>
+                        <span class="text-2xl opacity-50">&#9989;</span>
+                    </div>
+                    <p class="text-sm text-slate-500">Click to learn more.</p>
+                </div>
+                <div onclick="updateTriad('availability')"
+                    class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 cursor-pointer card-hover group border-l-4 border-l-amber-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-amber-600 transition-colors">
+                            Availability</h3>
+                        <span class="text-2xl opacity-50">&#9889;</span>
+                    </div>
+                    <p class="text-sm text-slate-500">Click to learn more.</p>
+                </div>
+            </div>
+
+            <div id="triad-detail" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hidden">
+                <h4 id="triad-title" class="text-xl font-bold text-slate-800 mb-2"></h4>
+                <p id="triad-desc" class="text-slate-600 leading-relaxed"></p>
+                <div class="mt-4 p-4 bg-red-50 rounded-lg border border-red-100">
+                    <span class="font-bold text-xs uppercase tracking-wide text-red-800 block mb-1">Impact of Failure
+                        (Example):</span>
+                    <span id="triad-fail" class="text-sm text-red-700"></span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-slate-800 mb-4">Why Follow the Standard?</h3>
+                    <p class="text-sm text-slate-600 mb-4">Organizations are adopting ISO 27001 to move from "point
+                        solutions" to integrated governance.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 mt-1">&#10148;</span>
+                            <span class="text-sm text-slate-700"><strong>Systemic Approach:</strong> Ensures security is
+                                embedded in every business process.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 mt-1">&#10148;</span>
+                            <span class="text-sm text-slate-700"><strong>Risk-Based:</strong> Focuses protection where
+                                it is actually needed.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 mt-1">&#10148;</span>
+                            <span class="text-sm text-slate-700"><strong>Global Trust:</strong> Crucial for
+                                international contracts and supply chain security.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div
+                    class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-center items-center text-center">
+                    <h3 class="text-4xl font-bold text-blue-600 mb-2">2022</h3>
+                    <p class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-6">Latest Major Update
+                    </p>
+                    <p class="text-slate-600 text-sm max-w-sm">
+                        Transition deadline for existing certified organizations is November 2025. This version
+                        introduces modern controls for cloud and privacy.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: Clauses -->
+        <section id="view-clauses" class="hidden fade-in max-w-6xl mx-auto">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-800">The Mandatory Framework (Clauses 4-10)</h2>
+                <p class="mt-2 text-slate-600 max-w-3xl">
+                    Mandatory clauses define <em>how</em> the Information Security Management System (ISMS) is operated.
+                    Any failure to comply with these is a major non-conformity.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-5 space-y-3 h-80 lg:h-[600px] overflow-y-auto pr-2" id="clause-list"></div>
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8 sticky top-6 min-h-[400px]">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div id="clause-number"
+                                class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xl">
+                                4</div>
+                            <h3 id="clause-title" class="text-xl font-bold text-slate-800">Context of the Organization
+                            </h3>
+                        </div>
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Requirement
+                                </h4>
+                                <p id="clause-text" class="text-slate-700 leading-relaxed"></p>
+                            </div>
+                            <!-- Risk Block Removed -->
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Detailed
+                                    Points</h4>
+                                <ul id="clause-actions" class="list-disc pl-5 space-y-2 text-sm text-slate-600"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: Controls -->
+        <section id="view-controls" class="hidden fade-in max-w-6xl mx-auto">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-800">Annex A Controls</h2>
+                <p class="mt-2 text-slate-600 max-w-3xl">
+                    The 93 controls in Annex A (ISO 27001:2022) are the "tools" used to treat risks. They are
+                    categorized into four themes.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 gap-8 items-start">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="font-semibold text-slate-700 mb-6 text-center">Controls by Theme (Select to View)</h3>
+                    <div class="flex flex-wrap justify-center gap-4" id="control-buttons-container">
+                        <button onclick="updateControlDetails(0)"
+                            class="control-btn px-6 py-3 rounded-lg border border-blue-200 bg-blue-50 text-blue-700 font-semibold hover:bg-blue-100 transition-colors focus:ring-2 focus:ring-blue-500 focus:outline-none shadow-sm flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                            Organizational Risks (37)
+                        </button>
+                        <button onclick="updateControlDetails(1)"
+                            class="control-btn px-6 py-3 rounded-lg border border-slate-200 bg-white text-slate-600 font-semibold hover:bg-slate-50 transition-colors focus:ring-2 focus:ring-blue-500 focus:outline-none shadow-sm flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            People / Human Risks (8)
+                        </button>
+                        <button onclick="updateControlDetails(2)"
+                            class="control-btn px-6 py-3 rounded-lg border border-slate-200 bg-white text-slate-600 font-semibold hover:bg-slate-50 transition-colors focus:ring-2 focus:ring-blue-500 focus:outline-none shadow-sm flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                            Physical Risks (14)
+                        </button>
+                        <button onclick="updateControlDetails(3)"
+                            class="control-btn px-6 py-3 rounded-lg border border-slate-200 bg-white text-slate-600 font-semibold hover:bg-slate-50 transition-colors focus:ring-2 focus:ring-blue-500 focus:outline-none shadow-sm flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                            Technological / Cyber Risks (34)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div id="control-details-header" class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">Select a Theme</h3>
+                        <p class="text-slate-600 text-sm">Click the buttons above to see specific control examples.</p>
+                    </div>
+                    <div id="control-list-container"
+                        class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 h-96 lg:h-[600px] overflow-y-auto">
+                        <ul id="control-examples-list" class="space-y-3"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+        <!-- View: Risks -->
+        <section id="view-risks" class="hidden fade-in max-w-6xl mx-auto">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-800">Risk Assessment Form</h2>
+                <p class="mt-2 text-slate-600 max-w-3xl">
+                    Select a predefined risk to view its details, or choose "Others" to log a custom risk scenario.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 md:p-8">
+                <form id="risk-form" onsubmit="submitRiskForm(event)">
+                    <!-- User Details -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Name</label>
+                            <input type="text" id="user-name" required
+                                class="w-full p-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder-slate-400"
+                                placeholder="Enter your full name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Emp ID</label>
+                            <input type="text" id="emp-id" required
+                                class="w-full p-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder-slate-400"
+                                placeholder="Enter your Employee ID">
+                        </div>
+                    </div>
+
+                    <!-- Risk Selection -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Select Risk Description
+                            Title</label>
+                        <select id="risk-select" onchange="handleRiskSelection()" required
+                            class="w-full p-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all bg-white text-slate-700">
+                            <option value="" disabled selected>Select a risk scenario...</option>
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+
+                    <!-- Dynamic Sections Container -->
+                    <div id="dynamic-risk-content" class="mb-8 border-t border-slate-100 pt-6 mt-6 hidden">
+                        <!-- Custom Risk Fields ("Others") -->
+                        <div id="custom-risk-fields" class="hidden space-y-6">
+                            <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                                <span
+                                    class="bg-blue-100 text-blue-600 w-8 h-8 rounded-full flex items-center justify-center text-sm">&#10010;</span>
+                                Define Custom Risk
+                            </h3>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Custom Risk
+                                    Description</label>
+                                <textarea id="custom-risk-desc" rows="3" oninput="matchCustomRisk()"
+                                    class="w-full p-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder-slate-400"
+                                    placeholder="Describe the risk scenario in detail..."></textarea>
+                            </div>
+
+                            <!-- Smart Match Suggestion Panel -->
+                            <div id="match-suggestion" class="hidden">
+                                <div class="border border-emerald-200 bg-emerald-50 rounded-xl p-5">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-emerald-600 text-lg">&#128269;</span>
+                                            <span class="text-sm font-bold text-emerald-800">Similar Risk Found</span>
+                                            <span id="match-badge" class="text-xs px-2 py-0.5 bg-emerald-200 text-emerald-800 rounded-full font-semibold"></span>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <button type="button" onclick="bypassMatch()" class="text-xs font-bold bg-white px-2 py-1 rounded border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors">Not a match? Fill Survey</button>
+                                            <button type="button" onclick="dismissMatch()" class="text-xs text-slate-400 hover:text-slate-600 underline">Dismiss</button>
+                                        </div>
+                                    </div>
+                                    <p class="text-sm text-emerald-700 mb-4">Based on your description, the following existing risk, controls, and solutions may apply:</p>
+
+
+                                    <!-- Controls -->
+                                    <div id="match-controls-section" class="mb-4">
+                                        <h5 class="text-sm font-bold text-slate-600 uppercase tracking-wider mb-2">Recommended Controls</h5>
+
+                                        <div id="match-controls" class="space-y-2"></div>
+                                    </div>
+
+                                    <!-- Solutions -->
+                                    <div id="match-solutions-section">
+                                        <h5 class="text-sm font-bold text-slate-600 uppercase tracking-wider mb-2">Prevention Solutions</h5>
+                                        <ul id="match-solutions" class="list-disc pl-5 text-sm text-slate-600 space-y-1"></ul>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- No Match Notice -->
+                            <div id="no-match-notice" class="hidden">
+                                <div class="border border-slate-200 bg-slate-50 rounded-xl p-6">
+                                    <div class="flex items-center gap-3 mb-4">
+                                        <span class="text-slate-400 text-2xl">&#128269;</span>
+                                        <div>
+                                            <h4 class="text-base font-bold text-slate-700">No close match found</h4>
+                                            <p class="text-sm text-slate-500">We couldn't find a predefined risk that exactly matches your description. Please complete the survey below to categorize it.</p>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mandatory Questionnaire Panel -->
+                            <div id="questionnaire-panel" class="hidden mt-6">
+                                <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+                                    <div class="flex items-center gap-2 mb-4 border-b border-slate-100 pb-3">
+                                        <span class="text-blue-500 text-lg">&#128203;</span>
+                                        <h4 class="text-base font-bold text-slate-800">Risk Analysis Questionnaire</h4>
+                                    </div>
+                                    <p class="text-sm text-slate-500 mb-6 font-medium bg-blue-50/50 p-3 rounded-lg border border-blue-100/50">Please complete this brief survey to help us accurately categorize and analyze this custom risk. This is required for all custom risks.</p>
+
+                                    
+                                    <div id="questionnaire-container" class="space-y-8">
+                                        <!-- Questions will be injected here via JS -->
+                                    </div>
+
+                                    <div id="survey-live-scores" class="hidden mb-8 mt-4">
+                                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                            <div id="score-card-impact" class="bg-white border-2 border-slate-200 rounded-xl p-4 shadow-sm flex flex-col items-center justify-center transition-colors">
+                                                <span class="text-xs font-black uppercase tracking-tighter text-slate-400 mb-1">Impact Score</span>
+                                                <span id="score-val-impact" class="text-3xl font-black text-slate-800">-</span>
+                                            </div>
+                                            <div id="score-card-likelihood" class="bg-white border-2 border-slate-200 rounded-xl p-4 shadow-sm flex flex-col items-center justify-center transition-colors">
+                                                <span class="text-xs font-black uppercase tracking-tighter text-slate-400 mb-1">Likelihood Score</span>
+                                                <span id="score-val-likelihood" class="text-3xl font-black text-slate-800">-</span>
+                                            </div>
+                                            <div id="score-card-criticality" class="p-4 rounded-xl flex flex-col items-center justify-center shadow-sm border-2 bg-slate-100 border-slate-200 text-slate-400 transition-colors">
+                                                <span class="text-xs font-black uppercase tracking-tighter opacity-70 mb-1">Criticality Rating</span>
+                                                <span id="score-val-criticality" class="text-2xl font-black">PENDING</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Auto-Detected Controls Section -->
+                                    <div id="survey-mapped-controls" class="hidden mt-10 pt-8 border-t border-slate-100">
+                                        <div class="flex items-center gap-2 mb-6">
+                                            <span class="bg-indigo-100 text-indigo-600 w-10 h-10 rounded-full flex items-center justify-center text-base">&#9881;</span>
+                                            <h4 class="text-base font-bold text-slate-800 uppercase tracking-wider">Auto-Detected Safeguards</h4>
+                                        </div>
+                                        <p class="text-sm text-slate-500 mb-6 font-medium">Based on your detailed survey responses, the following ISO 27001:2022 Annex A controls are automatically identified as relevant:</p>
+                                        <div id="survey-controls-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                            <!-- Controls will be injected here -->
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                            <div class="flex justify-end pt-4">
+                                <button type="submit" id="submit-custom-risk"
+                                    class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors shadow-sm w-full md:w-auto flex items-center justify-center gap-2">
+                                    <span>&#10004;</span> Submit Custom Risk
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Existing Risk Details -->
+                        <div id="existing-risk-details" class="hidden space-y-6">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+
+
+        <!-- View: Solutions -->
+        <section id="view-solutions" class="hidden fade-in max-w-6xl mx-auto">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-800">Implementation Solutions</h2>
+                <p class="mt-2 text-slate-600 max-w-3xl">Success requires a lifecycle approach. Below is the roadmap to
+                    successful certification and compliance.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="space-y-4">
+                    <h3 class="font-bold text-slate-700 mb-4">Phase-Based Roadmap</h3>
+                    <div
+                        class="flex gap-4 bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300">
+                        <div
+                            class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-lg shrink-0">
+                            1</div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Gap Analysis</h4>
+                            <p class="text-sm text-slate-500">Benchmark existing processes against Clauses 4-10 and
+                                Annex A to find "holes".</p>
+                        </div>
+                    </div>
+                    <div
+                        class="flex gap-4 bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300">
+                        <div
+                            class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-lg shrink-0">
+                            2</div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Risk Treatment</h4>
+                            <p class="text-sm text-slate-500">Apply selected Annex A controls to address findings from
+                                the risk assessment.</p>
+                        </div>
+                    </div>
+                    <div
+                        class="flex gap-4 bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300">
+                        <div
+                            class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-lg shrink-0">
+                            3</div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Internal Audit</h4>
+                            <p class="text-sm text-slate-500">Critically examine the ISMS internally to fix issues
+                                before the external registrar arrives.</p>
+                        </div>
+                    </div>
+                    <div
+                        class="flex gap-4 bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300">
+                        <div
+                            class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-lg shrink-0">
+                            4</div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Certification</h4>
+                            <p class="text-sm text-slate-500">Stage 1 (Review) and Stage 2 (Detailed Audit) by an
+                                accredited third party.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-800 text-slate-100 p-8 rounded-2xl shadow-lg flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-xl mb-6 text-white border-b border-slate-700 pb-2">Critical Roles</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-bold text-blue-400 text-sm uppercase">Lead Implementer</h4>
+                                <p class="text-sm text-slate-300 mt-1">Responsible for policy creation, training, and
+                                    building the "defense" of the organization.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-emerald-400 text-sm uppercase">Lead Auditor</h4>
+                                <p class="text-sm text-slate-300 mt-1">The external inspector who verifies that the
+                                    system is living and effective, not just "paper-safe".</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="mt-8 p-4 bg-slate-700/50 rounded-lg text-xs text-slate-300 italic border-l-2 border-slate-500">
+                        Compliance isn't a destination, it's a journey of continuous improvement.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        let appData = {};
+        let riskData = [];
+
+        async function fetchData() {
+            if (window.location.protocol === 'file:') {
+                alert("This application requires a web server to load JSON data. Please use the provided 'server.py' or a tool like VS Code Live Server.");
+                console.error("CORS Error: Fetching local JSON files is blocked by browsers when using file:// protocol.");
+                return;
+            }
+
+            try {
+                const [ciaData, clausesData, controlsData, risksData] = await Promise.all([
+                    fetch('cia.json').then(r => r.json()),
+                    fetch('clauses.json').then(r => r.json()),
+                    fetch('controls.json').then(r => r.json()),
+                    fetch('risks.json').then(r => r.json())
+                ]);
+
+                appData = {
+                    cia: ciaData,
+                    clauses: clausesData,
+                    controls: controlsData
+                };
+                riskData = risksData;
+
+                initializeUI();
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                alert("Failed to load data files. Ensure all JSON files are present in the same directory.");
+            }
+        }
+
+
+
+        function navigate(viewId) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.getElementById(`nav-${viewId}`).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.getElementById(`nav-${viewId}`).classList.add('active');
+            ['overview', 'clauses', 'controls', 'solutions', 'risks'].forEach(s => document.getElementById(`view-${s}`).classList.add('hidden'));
+            document.getElementById(`view-${viewId}`).classList.remove('hidden');
+            if (viewId === 'controls') updateControlDetails(0);
+        }
+
+        function updateTriad(type) {
+            const data = appData.cia[type];
+            const container = document.getElementById('triad-detail');
+            container.classList.remove('hidden');
+            container.classList.add('fade-in');
+            document.getElementById('triad-title').innerText = data.title;
+            document.getElementById('triad-desc').innerText = data.desc;
+            document.getElementById('triad-fail').innerText = data.fail;
+        }
+
+        function initClauses() {
+            const list = document.getElementById('clause-list');
+            if (!list) return;
+            appData.clauses.forEach((c, index) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-lg border border-slate-200 bg-white hover:border-blue-300 transition-all flex items-center gap-4 mb-2 ${index === 0 ? 'border-l-4 border-l-blue-500 bg-blue-50/50' : ''}`;
+
+                // Format ID to 2 digits if needed, though for 10 it's fine.
+                let displayId = c.id < 10 ? `0${c.id}` : `${c.id}`;
+
+                btn.innerHTML = `<span class="font-bold text-slate-400 text-lg">${displayId}</span> <span class="font-semibold text-slate-700">${c.title}</span>`;
+                btn.onclick = () => loadClauseDetail(c, btn);
+                list.appendChild(btn);
+            });
+            loadClauseDetail(appData.clauses[0], list.children[0]);
+        }
+
+        function loadClauseDetail(clause, btnElement) {
+            const list = document.getElementById('clause-list');
+            if (!list) return;
+            const buttons = list.children;
+            for (let b of buttons) b.className = "w-full text-left p-4 rounded-lg border border-slate-200 bg-white hover:border-blue-300 transition-all flex items-center gap-4 mb-2";
+            btnElement.className = "w-full text-left p-4 rounded-lg border-l-4 border-l-blue-500 border-y border-r border-slate-200 bg-blue-50/50 shadow-sm flex items-center gap-4 mb-2";
+
+            document.getElementById('clause-number').innerText = clause.id;
+            document.getElementById('clause-title').innerText = clause.title;
+            // Use 'text' for purpose description as mapped in appData
+            document.getElementById('clause-text').innerText = clause.text;
+
+            // Risk element removed from HTML, so no update needed for 'clause-risk'
+
+            const actions = document.getElementById('clause-actions');
+            actions.innerHTML = '';
+
+            if (clause.points && clause.points.length > 0) {
+                clause.points.forEach(p => {
+                    const li = document.createElement('li');
+                    li.innerText = p;
+                    actions.appendChild(li);
+                });
+            } else {
+                actions.innerHTML = '<li class="text-slate-400 italic">No detailed points available.</li>';
+            }
+        }
+
+        let controlsChartInstance = null;
+        // Chart rendering function removed as requested
+
+
+        function updateControlDetails(index) {
+            // Update button styles
+            const buttons = document.querySelectorAll('.control-btn');
+            buttons.forEach((btn, i) => {
+                if (i === index) {
+                    btn.className = 'control-btn px-6 py-3 rounded-lg border border-blue-200 bg-blue-50 text-blue-700 font-semibold transition-colors focus:ring-2 focus:ring-blue-500 focus:outline-none shadow-sm flex items-center gap-2';
+                } else {
+                    btn.className = 'control-btn px-6 py-3 rounded-lg border border-slate-200 bg-white text-slate-600 font-semibold hover:bg-slate-50 transition-colors focus:ring-2 focus:ring-blue-500 focus:outline-none shadow-sm flex items-center gap-2';
+                }
+            });
+
+            const list = document.getElementById('control-examples-list');
+            const header = document.getElementById('control-details-header');
+            const titles = ['Organizational Risks', 'People / Human Risks', 'Physical Risks', 'Technological / Cyber Risks'];
+            header.innerHTML = `<h3 class="text-lg font-bold mb-2 text-slate-800">${titles[index]}</h3>`;
+            list.innerHTML = '';
+
+            appData.controls.details[index].forEach(control => {
+                const li = document.createElement('li');
+                li.className = "text-base text-slate-700 p-5 bg-white rounded-lg border border-slate-200 shadow-sm mb-4";
+
+                let pointsHtml = '<ul class="mt-3 space-y-2 list-disc list-inside text-slate-600 text-sm">';
+                control.points.forEach(point => {
+                    pointsHtml += `<li>${point}</li>`;
+                });
+                pointsHtml += '</ul>';
+
+                li.innerHTML = `
+                    <div class="font-bold text-blue-900 mb-2 flex items-center gap-3">
+                        <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded text-sm">${control.id}</span>
+                        <span class="text-lg">${control.title}</span>
+                    </div>
+                    ${pointsHtml}
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        const impactScale = {
+            1: "Negligible: No significant damage or disruption.",
+            2: "Minor: Small impact with minimal loss or short disruption.",
+            3: "Moderate: Noticeable impact causing measurable loss or downtime.",
+            4: "Major: Serious impact affecting operations, finances, or reputation.",
+            5: "Catastrophic: Critical damage causing major financial loss, long-term disruption, or legal consequences."
+        };
+
+        const likelihoodScale = {
+            1: "Rare: Highly unlikely to occur.",
+            2: "Unlikely: Possible but not expected.",
+            3: "Possible: Could occur at some point.",
+            4: "Likely: Expected to occur in most circumstances.",
+            5: "Almost Certain: Very high chance of occurring frequently."
+        };
+
+        function initRisks() {
+            const select = document.getElementById('risk-select');
+            if (!select) return;
+            select.innerHTML = '<option value="" disabled selected>Select a risk scenario...</option>';
+
+            riskData.forEach((risk, index) => {
+                const opt = document.createElement('option');
+                opt.value = index;
+                opt.innerText = risk.name;
+                select.appendChild(opt);
+            });
+
+            const othersOpt = document.createElement('option');
+            othersOpt.value = 'others';
+            othersOpt.innerText = 'Others (Define Custom Risk)';
+            select.appendChild(othersOpt);
+
+        }
+
+        function getScoreColor(score) {
+            if (score >= 15) return "bg-red-100 text-red-700";
+            if (score >= 10) return "bg-amber-100 text-amber-700";
+            return "bg-green-100 text-green-700";
+        }
+
+        function getRiskDetails(score) {
+            if (score >= 20) return { label: "CRITICAL", theme: "red", bg: "bg-red-50", border: "border-red-200", text: "text-red-900", bar: "bg-red-600" };
+            if (score >= 15) return { label: "HIGH", theme: "orange", bg: "bg-orange-50", border: "border-orange-200", text: "text-orange-900", bar: "bg-orange-500" };
+            if (score >= 8) return { label: "MEDIUM", theme: "amber", bg: "bg-amber-50", border: "border-amber-200", text: "text-amber-900", bar: "bg-amber-500" };
+            return { label: "LOW", theme: "green", bg: "bg-green-50", border: "border-green-200", text: "text-green-900", bar: "bg-green-600" };
+        }
+
+        function findControl(id) {
+            for (let theme in appData.controls.details) {
+                const found = appData.controls.details[theme].find(c => c.id === id);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        function handleRiskSelection() {
+            const select = document.getElementById('risk-select');
+            const dynamicContent = document.getElementById('dynamic-risk-content');
+            const customFields = document.getElementById('custom-risk-fields');
+            const existingDetails = document.getElementById('existing-risk-details');
+
+            if (!select.value) {
+                dynamicContent.classList.add('hidden');
+                return;
+            }
+
+            dynamicContent.classList.remove('hidden');
+
+            if (select.value === 'others') {
+                customFields.classList.remove('hidden');
+                existingDetails.classList.add('hidden');
+                document.getElementById('custom-risk-desc').value = '';
+                document.getElementById('match-suggestion').classList.add('hidden');
+                document.getElementById('no-match-notice').classList.add('hidden');
+                currentMatch = null;
+                matchDismissed = false;
+                document.getElementById('submit-custom-risk').classList.remove('hidden');
+            } else {
+                customFields.classList.add('hidden');
+                existingDetails.classList.remove('hidden');
+                document.getElementById('submit-custom-risk').classList.add('hidden');
+
+                const index = parseInt(select.value, 10);
+                renderExistingRiskDetails(index);
+            }
+        }
+
+        function renderExistingRiskDetails(index) {
+            const risk = riskData[index];
+            const final_l = risk.l || 3;
+            const final_i = risk.i || 3;
+            const prod = final_l * final_i;
+            
+            let crit = "LOW";
+            let cTheme = "bg-emerald-500 border-emerald-600 text-white";
+            if (prod >= 20) { crit = "CRITICAL"; cTheme = "bg-red-600 border-red-700 text-white"; }
+            else if (prod >= 12) { crit = "HIGH"; cTheme = "bg-orange-500 border-orange-600 text-white"; }
+            else if (prod >= 6) { crit = "MEDIUM"; cTheme = "bg-amber-400 border-amber-500 text-slate-900"; }
+            
+            const criticalBorder = crit === "CRITICAL" ? "border-red-200" : "border-slate-200";
+
+            const contentDiv = document.getElementById('existing-risk-details');
+
+            contentDiv.innerHTML = `
+                <div class="mb-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-white border-2 ${criticalBorder} rounded-xl p-4 shadow-sm flex flex-col items-center justify-center transition-colors">
+                            <span class="text-xs font-black uppercase tracking-tighter text-slate-400 mb-1">Impact Score</span>
+                            <span class="text-3xl font-black text-slate-800">${final_i}/5</span>
+                        </div>
+                        <div class="bg-white border-2 ${criticalBorder} rounded-xl p-4 shadow-sm flex flex-col items-center justify-center transition-colors">
+                            <span class="text-xs font-black uppercase tracking-tighter text-slate-400 mb-1">Likelihood Score</span>
+                            <span class="text-3xl font-black text-slate-800">${final_l}/5</span>
+                        </div>
+                        <div class="p-4 rounded-xl flex flex-col items-center justify-center shadow-sm border-2 ${cTheme} transition-colors">
+                            <span class="text-xs font-black uppercase tracking-tighter opacity-70 mb-1">Criticality Rating</span>
+                            <span class="text-2xl font-black">${crit}</span>
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 p-6 rounded-xl border border-blue-100 text-slate-700 text-sm leading-relaxed text-justify shadow-sm">
+                        <h4 class="font-bold text-blue-900 text-base mb-3 border-b border-blue-200 pb-2 uppercase tracking-wider">Scenario Description</h4>
+                        <p>${risk.explanation || "No details available."}</p>
+                    </div>
+                </div>
+                <h4 class="font-bold text-slate-800 border-b border-slate-100 pb-2 mb-6">Recommended Controls</h4>
+            `;
+
+            if (risk.controls && risk.controls.length > 0) {
+                risk.controls.forEach(controlId => {
+                    const control = findControl(controlId);
+                    if (control) {
+                        const div = document.createElement('div');
+                        div.className = "bg-slate-50 p-4 rounded-lg border border-slate-200";
+                        div.innerHTML = `
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="bg-blue-600 text-white px-2 py-1 rounded text-sm font-mono font-bold">${control.id}</span>
+                                <h4 class="font-bold text-slate-800">${control.title}</h4>
+                            </div>
+                            <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
+                                ${control.points.map(p => `<li>${p}</li>`).join('')}
+                            </ul>
+                        `;
+                        contentDiv.appendChild(div);
+                    }
+                });
+            } else {
+                contentDiv.innerHTML += '<p class="text-sm text-slate-500 italic">No specific controls mapped.</p>';
+            }
+
+            if (risk.solutions && risk.solutions.length > 0) {
+                const solutionsHeader = document.createElement('h4');
+                solutionsHeader.className = "font-bold text-slate-800 border-b border-slate-100 pb-2 mt-6";
+                solutionsHeader.innerText = "Prevention Solutions";
+                contentDiv.appendChild(solutionsHeader);
+
+                const solutionsList = document.createElement('ul');
+                solutionsList.className = "list-disc pl-5 text-sm text-slate-600 space-y-1 mt-3";
+                risk.solutions.forEach(sol => {
+                    const li = document.createElement('li');
+                    li.innerText = sol;
+                    solutionsList.appendChild(li);
+                });
+                contentDiv.appendChild(solutionsList);
+            }
+
+            // Append Submit Button for Predefined Risks
+            const btnDiv = document.createElement('div');
+            btnDiv.className = "flex justify-end pt-6 mt-6 border-t border-slate-100";
+            btnDiv.innerHTML = `
+                <button type="submit" id="submit-predefined-risk"
+                    class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg transition-colors shadow-sm w-full md:w-auto flex items-center justify-center gap-2">
+                    <span>&#10004;</span> Report This Risk
+                </button>
+            `;
+            contentDiv.appendChild(btnDiv);
+        }
+
+        // ---- Custom Risk Matching Logic ----
+        const STOPWORDS = new Set(['the','a','an','is','are','was','were','be','been','being','have','has','had','do','does','did','will','would','could','should','may','might','shall','can','need','dare','used','ought','of','in','on','at','by','for','with','about','against','between','into','through','during','before','after','above','below','to','from','up','down','and','but','or','nor','not','so','yet','both','either','neither','however','therefore','if','when','where','which','who','that','this','these','those','it','its','they','them','their','he','she','we','our','us','my','your','his','her','its','any','all','each','every','no','more','most','other','some','such','than','then','only','also','just','as','out']);
+
+                const QUESTIONS = [
+            { q: "Which specific internal rule or design is lacking?", options: [
+                "Policy Update: We need better written rules for this situation.",
+                "Roles & Responsibilities: It wasn't clear who was supposed to handle this.",
+                "Segregation of Duties: One person had too much control, leading to this risk.",
+                "Project Management: This risk should have been caught during the planning phase."
+            ]},
+            { q: "Which external oversight and interaction is needed?", options: [
+                "Management Support: We need leadership to prioritize or fund the solution.",
+                "Contact with Authorities: We need to report this or get guidance from regulators/police.",
+                "Special Interest Groups: We need to consult industry experts to see how others fix this.",
+                "Threat Intelligence: We should have seen this coming based on external attack trends."
+            ]},
+            { q: "Identification & Classification (The Foundation)", options: [
+                "Asset Inventory: Did we not know this asset existed or who owned it?",
+                "Classification: Did we fail to determine how sensitive the data was?",
+                "Labelling: Was the data/device not marked (e.g., \"Confidential\")?"
+            ]},
+            { q: "Lifecycle & Flow (The Movement)", options: [
+                "Acceptable Use: Was the asset used in a way that violates company rules?",
+                "Return of Assets: Was the asset not returned after a departure/project end?",
+                "Information Transfer: Was data put at risk while being moved (Email/USB/Cloud)?"
+            ]},
+            { q: "Access & Identity Oversight (The \"Who\" and \"How\")", options: [
+                "Access Control & Rights: Did a user have access they didn't need or shouldn't have?",
+                "Identity & Authentication: Were there issues with user accounts, passwords, or proving identity?"
+            ]},
+            { q: "Supply Chain Governance (Managing Partners)", options: [
+                "Supplier Strategy & Agreements: Were there issues with vendor contracts or hardware sources?",
+                "Monitoring & Review: Did we fail to check whether the vendor was fulfilling security obligations?",
+                "Cloud Services: Does the risk specifically involve our cloud provider (AWS/Azure/Google)?"
+            ]},
+            { q: "Resilience & Response (Managing Disruption)", options: [
+                "Continuity & Readiness: Did our \"Plan B\" fail or were we unprepared for this disruption?",
+                "Incident Management: Did we fail to detect, report, or learn from the breach correctly?",
+                "Legal & Compliance: Did we violate a law, privacy regulation, or fail an audit?"
+            ]},
+            { q: "Pre-Employment (Trust & Verification)", options: [
+                "Screening: Did the background check miss a red flag?",
+                "Terms & Conditions: Did the employee's contract fail to clearly state their security duties?"
+            ]},
+            { q: "During Employment (Awareness & Accountability)", options: [
+                "Awareness & Training: Was the person not trained to spot this specific risk?",
+                "Disciplinary Process: Was a known rule broken and does this require a formal HR response?",
+                "Termination/Change: Was access not revoked when the person left or changed roles?"
+            ]},
+            { q: "Remote & Flexible Work (Environment)", options: [
+                "Remote Working: Did the risk occur because of home-working or public Wi‑Fi habits?",
+                "Event Reporting: Did the employee see something suspicious but fail to report it?"
+            ]},
+            { q: "Compliance & Confidentiality (Legal)", options: [
+                "NDAs/Confidentiality: Did the person share secrets they were legally bound to protect?"
+            ]},
+            { q: "Site Perimeter & Entry (The Outer Shell)", options: [
+                "Perimeter & Monitoring: Were fences breached or CCTV/alarms unable to detect an intruder?",
+                "Entry & Internal Rooms: Was a lock/badge reader bypassed or a secure door left propped open?"
+            ]},
+            { q: "Environmental Protection (Internal Safety)", options: [
+                "Physical/Environmental Threats: Did an incident involve fire, flood, or extreme weather?",
+                "Secure Area Procedures: Were sign-in or safety rules inside a restricted zone not followed?",
+                "Clear Desk & Clear Screen: Were sensitive documents or unlocked screens left visible to passersby?"
+            ]},
+            { q: "Asset Placement & Maintenance (The Hardware)", options: [
+                "Siting & Utilities: Did a server overheat due to AC failure or was equipment placed where unauthorized people could see it?",
+                "Off-Premises & Media: Was a laptop stolen off-site or did a USB drive containing sensitive data go missing?",
+                "Equipment Maintenance: Did a security failure occur because a device wasn't serviced or repaired in time?"
+            ]},
+            { q: "Disposal & Movement (The Exit Path)", options: [
+                "Secure Disposal: Was a computer discarded or sold without properly wiping data?",
+                "Unattended Equipment: Did a user leave their desk without locking their computer or securing their mobile device?"
+            ]},
+            { q: "Access & Hardening (The \"Who\" and \"How\")", options: [
+                "Access Foundation: Did a user have excessive privileges, a weak password, or missing MFA?",
+                "System Hardening: Was a device unsecured, using default weak settings, or running unapproved software?"
+            ]},
+            { q: "Data Protection & Network (The Core & the Pipe)", options: [
+                "Data & Encryption: Was sensitive data unencrypted, a backup failed, or data not properly wiped/masked?",
+                "Network & Connectivity: Did a firewall fail, malicious site go unblocked, or Guest Wi‑Fi remain unsegregated from Corporate?"
+            ]},
+            { q: "Development & Change (The Build & the Environment)", options: [
+                "Safe Construction: Was there a coding flaw, missed security test, or insecure outsourced code?",
+                "Safe Environment: Was live customer data used in testing, or was a change pushed to production without approval?"
+            ]},
+            { q: "Hygiene & Surveillance (The Health & the Eyes)", options: [
+                "Resource Hygiene: Did a system run out of space, malware get through, or were patches not applied timely?",
+                "Active Surveillance: Were logs missing, server clocks incorrect, or alerts not monitored?"
+            ]}
+        ];
+
+        const SURVEY_CONTROL_MAPPING = {
+            "Which specific internal rule or design is lacking?": {
+                "Policy Update: We need better written rules for this situation.": ["A.5.1"],
+                "Roles & Responsibilities: It wasn't clear who was supposed to handle this.": ["A.5.2"],
+                "Segregation of Duties: One person had too much control, leading to this risk.": ["A.5.3"],
+                "Project Management: This risk should have been caught during the planning phase.": ["A.5.8"]
+            },
+            "Which external oversight and interaction is needed?": {
+                "Management Support: We need leadership to prioritize or fund the solution.": ["A.5.4"],
+                "Contact with Authorities: We need to report this or get guidance from regulators/police.": ["A.5.5"],
+                "Special Interest Groups: We need to consult industry experts to see how others fix this.": ["A.5.6"],
+                "Threat Intelligence: We should have seen this coming based on external attack trends.": ["A.5.7"]
+            },
+            "Identification & Classification (The Foundation)": {
+                "Asset Inventory: Did we not know this asset existed or who owned it?": ["A.5.9"],
+                "Classification: Did we fail to determine how sensitive the data was?": ["A.5.12"],
+                "Labelling: Was the data/device not marked (e.g., \"Confidential\")?": ["A.5.13"]
+            },
+            "Lifecycle & Flow (The Movement)": {
+                "Acceptable Use: Was the asset used in a way that violates company rules?": ["A.5.10"],
+                "Return of Assets: Was the asset not returned after a departure/project end?": ["A.5.11"],
+                "Information Transfer: Was data put at risk while being moved (Email/USB/Cloud)?": ["A.5.14"]
+            },
+            "Access & Identity Oversight (The \"Who\" and \"How\")": {
+                "Access Control & Rights: Did a user have access they didn't need or shouldn't have?": ["A.5.15", "A.5.18"],
+                "Identity & Authentication: Were there issues with user accounts, passwords, or proving identity?": ["A.5.16", "A.5.17"]
+            },
+            "Supply Chain Governance (Managing Partners)": {
+                "Supplier Strategy & Agreements: Were there issues with vendor contracts or hardware sources?": ["A.5.19", "A.5.20", "A.5.21"],
+                "Monitoring & Review: Did we fail to check whether the vendor was fulfilling security obligations?": ["A.5.22"],
+                "Cloud Services: Does the risk specifically involve our cloud provider (AWS/Azure/Google)?": ["A.5.23"]
+            },
+            "Resilience & Response (Managing Disruption)": {
+                "Continuity & Readiness: Did our \"Plan B\" fail or were we unprepared for this disruption?": ["A.5.24", "A.5.29", "A.5.30"],
+                "Incident Management: Did we fail to detect, report, or learn from the breach correctly?": ["A.5.25", "A.5.26", "A.5.27", "A.5.28"],
+                "Legal & Compliance: Did we violate a law, privacy regulation, or fail an audit?": ["A.5.31", "A.5.32", "A.5.33", "A.5.34", "A.5.35", "A.5.36", "A.5.37"]
+            },
+            "Pre-Employment (Trust & Verification)": {
+                "Screening: Did the background check miss a red flag?": ["A.6.1"],
+                "Terms & Conditions: Did the employee's contract fail to clearly state their security duties?": ["A.6.2"]
+            },
+            "During Employment (Awareness & Accountability)": {
+                "Awareness & Training: Was the person not trained to spot this specific risk?": ["A.6.3"],
+                "Disciplinary Process: Was a known rule broken and does this require a formal HR response?": ["A.6.4"],
+                "Termination/Change: Was access not revoked when the person left or changed roles?": ["A.6.5"]
+            },
+            "Remote & Flexible Work (Environment)": {
+                "Remote Working: Did the risk occur because of home-working or public Wi‑Fi habits?": ["A.6.7"],
+                "Event Reporting: Did the employee see something suspicious but fail to report it?": ["A.6.8"]
+            },
+            "Compliance & Confidentiality (Legal)": {
+                "NDAs/Confidentiality: Did the person share secrets they were legally bound to protect?": ["A.6.6"]
+            },
+            "Site Perimeter & Entry (The Outer Shell)": {
+                "Perimeter & Monitoring: Were fences breached or CCTV/alarms unable to detect an intruder?": ["A.7.1", "A.7.4"],
+                "Entry & Internal Rooms: Was a lock/badge reader bypassed or a secure door left propped open?": ["A.7.2", "A.7.3"]
+            },
+            "Environmental Protection (Internal Safety)": {
+                "Physical/Environmental Threats: Did an incident involve fire, flood, or extreme weather?": ["A.7.5"],
+                "Secure Area Procedures: Were sign-in or safety rules inside a restricted zone not followed?": ["A.7.6"],
+                "Clear Desk & Clear Screen: Were sensitive documents or unlocked screens left visible to passersby?": ["A.7.7"]
+            },
+            "Asset Placement & Maintenance (The Hardware)": {
+                "Siting & Utilities: Did a server overheat due to AC failure or was equipment placed where unauthorized people could see it?": ["A.7.8", "A.7.11"],
+                "Off-Premises & Media: Was a laptop stolen off-site or did a USB drive containing sensitive data go missing?": ["A.7.9", "A.7.10"],
+                "Equipment Maintenance: Did a security failure occur because a device wasn't serviced or repaired in time?": ["A.7.12"]
+            },
+            "Disposal & Movement (The Exit Path)": {
+                "Secure Disposal: Was a computer discarded or sold without properly wiping data?": ["A.7.13"],
+                "Unattended Equipment: Did a user leave their desk without locking their computer or securing their mobile device?": ["A.7.14"]
+            },
+            "Access & Hardening (The \"Who\" and \"How\")": {
+                "Access Foundation: Did a user have excessive privileges, a weak password, or missing MFA?": ["A.8.2", "A.8.3", "A.8.4", "A.8.5"],
+                "System Hardening: Was a device unsecured, using default weak settings, or running unapproved software?": ["A.8.1", "A.8.9", "A.8.19"]
+            },
+            "Data Protection & Network (The Core & the Pipe)": {
+                "Data & Encryption: Was sensitive data unencrypted, a backup failed, or data not properly wiped/masked?": ["A.8.10", "A.8.11", "A.8.12", "A.8.13", "A.8.24"],
+                "Network & Connectivity: Did a firewall fail, malicious site go unblocked, or Guest Wi‑Fi remain unsegregated from Corporate?": ["A.8.20", "A.8.21", "A.8.22", "A.8.23"]
+            },
+            "Development & Change (The Build & the Environment)": {
+                "Safe Construction: Was there a coding flaw, missed security test, or insecure outsourced code?": ["A.8.25", "A.8.26", "A.8.27", "A.8.28", "A.8.29", "A.8.30"],
+                "Safe Environment: Was live customer data used in testing, or was a change pushed to production without approval?": ["A.8.31", "A.8.32", "A.8.33", "A.8.34"]
+            },
+            "Hygiene & Surveillance (The Health & the Eyes)": {
+                "Resource Hygiene: Did a system run out of space, malware get through, or were patches not applied timely?": ["A.8.6", "A.8.7", "A.8.8", "A.8.14"],
+                "Active Surveillance: Were logs missing, server clocks incorrect, or alerts not monitored?": ["A.8.15", "A.8.16", "A.8.17"]
+            }
+        };
+
+
+        let currentMatch = null;
+        let matchDismissed = false;
+        let matchBypassed = false;
+
+        function tokenize(text) {
+            return text.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !STOPWORDS.has(w));
+        }
+
+        function scoreMatch(tokens, risk) {
+            const riskText = (risk.name + ' ' + (risk.explanation || '')).toLowerCase();
+            const riskTokens = tokenize(riskText);
+            const riskSet = new Set(riskTokens);
+            let score = 0;
+            tokens.forEach(t => { if (riskSet.has(t)) score += 2; });
+            // Bonus: direct substring match in the risk name
+            const inputText = tokens.join(' ');
+            const riskNameWords = tokenize(risk.name);
+            riskNameWords.forEach(w => { if (inputText.includes(w)) score += 3; });
+            return score;
+        }
+
+        function matchCustomRisk() {
+            const desc = document.getElementById('custom-risk-desc').value;
+            const suggestionPanel = document.getElementById('match-suggestion');
+            const noMatchPanel = document.getElementById('no-match-notice');
+            const questionnairePanel = document.getElementById('questionnaire-panel');
+
+            const tokens = tokenize(desc);
+
+            if (tokens.length < 2) {
+                suggestionPanel.classList.add('hidden');
+                noMatchPanel.classList.add('hidden');
+                questionnairePanel.classList.add('hidden');
+                currentMatch = null;
+                return;
+            }
+
+            // Always show questionnaire for custom risks with enough text
+            questionnairePanel.classList.remove('hidden');
+            renderQuestionnaire();
+
+            if (matchDismissed || matchBypassed) {
+                suggestionPanel.classList.add('hidden');
+                if (matchBypassed) {
+                    noMatchPanel.classList.remove('hidden');
+                } else {
+                    noMatchPanel.classList.add('hidden');
+                }
+                return;
+            }
+
+            let bestScore = 0;
+            let bestRisk = null;
+            riskData.forEach(risk => {
+                const s = scoreMatch(tokens, risk);
+                if (s > bestScore) { bestScore = s; bestRisk = risk; }
+            });
+
+            const THRESHOLD = 5;
+            if (bestScore >= THRESHOLD && bestRisk) {
+                currentMatch = bestRisk;
+                renderMatchSuggestion(bestRisk, bestScore);
+                suggestionPanel.classList.remove('hidden');
+                noMatchPanel.classList.add('hidden');
+            } else {
+                currentMatch = null;
+                suggestionPanel.classList.add('hidden');
+                noMatchPanel.classList.remove('hidden');
+            }
+        }
+
+        function renderQuestionnaire() {
+            const container = document.getElementById('questionnaire-container');
+            if (container.children.length > 0) return; // Already rendered
+
+            QUESTIONS.forEach((q, i) => {
+                const div = document.createElement('div');
+                div.className = "fade-in";
+                
+                let optionsHtml = '';
+                const allOptions = [...q.options, "None of the above"];
+                
+                allOptions.forEach((opt, optIdx) => {
+                    const id = `q${i}_opt${optIdx}`;
+                    optionsHtml += `
+                        <label class="flex items-center gap-3 p-4 rounded-lg border border-slate-200 hover:bg-slate-100 cursor-pointer transition-colors mb-2">
+                            <input type="radio" name="question_${i}" value="${opt}" class="form-radio h-5 w-5 text-blue-600 focus:ring-blue-500" ${optIdx === 0 ? 'required' : ''} onchange="updateSurveyControls()">
+
+                            <span class="text-base text-slate-700 font-medium">${opt}</span>
+                        </label>
+                    `;
+
+                });
+
+                div.innerHTML = `
+                    <h5 class="text-base font-bold text-slate-800 mb-5 flex gap-3">
+                        <span class="text-blue-500 font-mono">Q${i+1}</span>
+                        ${q.q}
+                    </h5>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
+                        ${optionsHtml}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function updateSurveyControls() {
+            const mappedControls = new Set();
+            QUESTIONS.forEach((q, i) => {
+                const selected = document.querySelector(`input[name="question_${i}"]:checked`);
+                if (selected && selected.value !== "None of the above") {
+                    const qText = q.q;
+                    const ansText = selected.value;
+                    if (SURVEY_CONTROL_MAPPING[qText] && SURVEY_CONTROL_MAPPING[qText][ansText]) {
+                        SURVEY_CONTROL_MAPPING[qText][ansText].forEach(ctrlId => mappedControls.add(ctrlId));
+                    }
+                }
+            });
+
+            const ctrlContainer = document.getElementById('survey-mapped-controls');
+            const ctrlList = document.getElementById('survey-controls-list');
+
+            if (mappedControls.size > 0) {
+                ctrlContainer.classList.remove('hidden');
+                ctrlList.innerHTML = '';
+                
+                const sortedControls = Array.from(mappedControls).sort();
+                sortedControls.forEach(ctrlId => {
+                    const control = findControl(ctrlId);
+                    if (control) {
+                        const div = document.createElement('div');
+                        div.className = "bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-indigo-300 transition-all flex flex-col gap-2";
+                        div.innerHTML = `
+                            <div class="flex items-center gap-2">
+                                <span class="bg-indigo-600 text-white px-2.5 py-1 rounded text-xs font-bold font-mono">${control.id}</span>
+                                <span class="text-sm font-bold text-slate-800">${control.title}</span>
+                            </div>
+                            <ul class="list-disc pl-5 text-xs text-slate-600 space-y-1 mt-1">
+                                ${control.points.slice(0, 3).map(p => `<li>${p}</li>`).join('')}
+                            </ul>
+                        `;
+
+                        ctrlList.appendChild(div);
+                    }
+                });
+            } else {
+                ctrlContainer.classList.add('hidden');
+            }
+
+            calculateLiveRiskScores();
+        }
+
+        const OPTION_SCORES = {
+            "Policy Update: We need better written rules for this situation.": {"L": 3, "I": 4},
+            "Roles & Responsibilities: It wasn't clear who was supposed to handle this.": {"L": 3, "I": 4},
+            "Segregation of Duties: One person had too much control, leading to this risk.": {"L": 4, "I": 5},
+            "Project Management: This risk should have been caught during the planning phase.": {"L": 3, "I": 4},
+            "Management Support: We need leadership to prioritize or fund the solution.": {"L": 4, "I": 5},
+            "Contact with Authorities: We need to report this or get guidance from regulators/police.": {"L": 2, "I": 5},
+            "Special Interest Groups: We need to consult industry experts to see how others fix this.": {"L": 2, "I": 3},
+            "Threat Intelligence: We should have seen this coming based on external attack trends.": {"L": 3, "I": 4},
+            "Asset Inventory: Did we not know this asset existed or who owned it?": {"L": 4, "I": 5},
+            "Classification: Did we fail to determine how sensitive the data was?": {"L": 3, "I": 4},
+            "Labelling: Was the data/device not marked (e.g., \"Confidential\")?": {"L": 2, "I": 3},
+            "Acceptable Use: Was the asset used in a way that violates company rules?": {"L": 3, "I": 4},
+            "Return of Assets: Was the asset not returned after a departure/project end?": {"L": 2, "I": 3},
+            "Information Transfer: Was data put at risk while being moved (Email/USB/Cloud)?": {"L": 4, "I": 5},
+            "Access Control & Rights: Did a user have access they didn't need or shouldn't have?": {"L": 5, "I": 5},
+            "Identity & Authentication: Were there issues with user accounts, passwords, or proving identity?": {"L": 4, "I": 5},
+            "Supplier Strategy & Agreements: Were there issues with vendor contracts or hardware sources?": {"L": 3, "I": 4},
+            "Monitoring & Review: Did we fail to check whether the vendor was fulfilling security obligations?": {"L": 4, "I": 5},
+            "Cloud Services: Does the risk specifically involve our cloud provider (AWS/Azure/Google)?": {"L": 3, "I": 5},
+            "Continuity & Readiness: Did our \"Plan B\" fail or were we unprepared for this disruption?": {"L": 3, "I": 5},
+            "Incident Management: Did we fail to detect, report, or learn from the breach correctly?": {"L": 4, "I": 5},
+            "Legal & Compliance: Did we violate a law, privacy regulation, or fail an audit?": {"L": 2, "I": 5},
+            "Screening: Did the background check miss a red flag?": {"L": 2, "I": 4},
+            "Terms & Conditions: Did the employee's contract fail to clearly state their security duties?": {"L": 3, "I": 3},
+            "Awareness & Training: Was the person not trained to spot this specific risk?": {"L": 4, "I": 4},
+            "Disciplinary Process: Was a known rule broken and does this require a formal HR response?": {"L": 2, "I": 3},
+            "Termination/Change: Was access not revoked when the person left or changed roles?": {"L": 3, "I": 5},
+            "Remote Working: Did the risk occur because of home-working or public Wi‑Fi habits?": {"L": 3, "I": 3},
+            "Event Reporting: Did the employee see something suspicious but fail to report it?": {"L": 3, "I": 4},
+            "NDAs/Confidentiality: Did the person share secrets they were legally bound to protect?": {"L": 2, "I": 5},
+            "Perimeter & Monitoring: Were fences breached or CCTV/alarms unable to detect an intruder?": {"L": 2, "I": 4},
+            "Entry & Internal Rooms: Was a lock/badge reader bypassed or a secure door left propped open?": {"L": 3, "I": 4},
+            "Physical/Environmental Threats: Did an incident involve fire, flood, or extreme weather?": {"L": 2, "I": 5},
+            "Secure Area Procedures: Were sign-in or safety rules inside a restricted zone not followed?": {"L": 3, "I": 4},
+            "Clear Desk & Clear Screen: Were sensitive documents or unlocked screens left visible to passersby?": {"L": 4, "I": 3},
+            "Siting & Utilities: Did a server overheat due to AC failure or was equipment placed where unauthorized people could see it?": {"L": 2, "I": 4},
+            "Off-Premises & Media: Was a laptop stolen off-site or did a USB drive containing sensitive data go missing?": {"L": 3, "I": 4},
+            "Equipment Maintenance: Did a security failure occur because a device wasn't serviced or repaired in time?": {"L": 2, "I": 3},
+            "Secure Disposal: Was a computer discarded or sold without properly wiping data?": {"L": 2, "I": 4},
+            "Unattended Equipment: Did a user leave their desk without locking their computer or securing their mobile device?": {"L": 4, "I": 3},
+            "Access Foundation: Did a user have excessive privileges, a weak password, or missing MFA?": {"L": 5, "I": 5},
+            "System Hardening: Was a device unsecured, using default weak settings, or running unapproved software?": {"L": 4, "I": 5},
+            "Data & Encryption: Was sensitive data unencrypted, a backup failed, or data not properly wiped/masked?": {"L": 4, "I": 5},
+            "Network & Connectivity: Did a firewall fail, malicious site go unblocked, or Guest Wi‑Fi remain unsegregated from Corporate?": {"L": 4, "I": 5},
+            "Safe Construction: Was there a coding flaw, missed security test, or insecure outsourced code?": {"L": 3, "I": 5},
+            "Safe Environment: Was live customer data used in testing, or was a change pushed to production without approval?": {"L": 3, "I": 4},
+            "Resource Hygiene: Did a system run out of space, malware get through, or were patches not applied timely?": {"L": 4, "I": 4},
+            "Active Surveillance: Were logs missing, server clocks incorrect, or alerts not monitored?": {"L": 4, "I": 5}
+        };
+
+        function calculateLiveRiskScores() {
+            let i_score = 0;
+            let l_score = 0;
+            let count_valid = 0;
+            
+            QUESTIONS.forEach((q, i) => {
+                const selected = document.querySelector(`input[name="question_${i}"]:checked`);
+                if (selected && selected.value !== "None of the above") {
+                    const ans = selected.value;
+                    if (OPTION_SCORES[ans]) {
+                        l_score += OPTION_SCORES[ans].L;
+                        i_score += OPTION_SCORES[ans].I;
+                        count_valid += 1;
+                    }
+                }
+            });
+
+            if (count_valid === 0) {
+                document.getElementById('survey-live-scores').classList.add('hidden');
+                return;
+            }
+
+            document.getElementById('survey-live-scores').classList.remove('hidden');
+
+            let final_i = count_valid > 0 ? Math.round(i_score / count_valid) : 3;
+            let final_l = count_valid > 0 ? Math.round(l_score / count_valid) : 3;
+            final_i = Math.max(1, Math.min(5, final_i));
+            final_l = Math.max(1, Math.min(5, final_l));
+            
+            let prod = final_i * final_l;
+            let crit = "LOW";
+            let cTheme = "bg-emerald-500 border-emerald-600 text-white";
+            if (prod >= 20) { crit = "CRITICAL"; cTheme = "bg-red-600 border-red-700 text-white"; }
+            else if (prod >= 12) { crit = "HIGH"; cTheme = "bg-orange-500 border-orange-600 text-white"; }
+            else if (prod >= 6) { crit = "MEDIUM"; cTheme = "bg-amber-400 border-amber-500 text-slate-900"; }
+            
+            document.getElementById('score-val-impact').innerText = `${final_i}/5`;
+            document.getElementById('score-val-likelihood').innerText = `${final_l}/5`;
+            document.getElementById('score-val-criticality').innerText = crit;
+
+            const cCard = document.getElementById('score-card-criticality');
+            cCard.className = `p-4 rounded-xl flex flex-col items-center justify-center shadow-sm border-2 transition-colors ${cTheme}`;
+            
+            const iCard = document.getElementById('score-card-impact');
+            const lCard = document.getElementById('score-card-likelihood');
+            const criticalBorder = crit === "CRITICAL" ? "border-red-200" : "border-slate-200";
+            iCard.className = `bg-white border-2 ${criticalBorder} rounded-xl p-4 shadow-sm flex flex-col items-center justify-center transition-colors`;
+            lCard.className = `bg-white border-2 ${criticalBorder} rounded-xl p-4 shadow-sm flex flex-col items-center justify-center transition-colors`;
+        }
+
+
+        function renderMatchSuggestion(risk, score) {
+            document.getElementById('match-badge').innerText = risk.name;
+
+            // Render controls
+            const controlsDiv = document.getElementById('match-controls');
+            controlsDiv.innerHTML = '';
+            if (risk.controls && risk.controls.length > 0) {
+                risk.controls.forEach(ctrlId => {
+                    const ctrl = findControl(ctrlId);
+                    if (ctrl) {
+                        const div = document.createElement('div');
+                        div.className = 'bg-white border border-slate-200 rounded-lg p-3';
+                        div.innerHTML = `
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="bg-blue-600 text-white px-2 py-0.5 rounded text-xs font-bold">${ctrl.id}</span>
+                                <span class="text-xs font-semibold text-slate-700">${ctrl.title}</span>
+                            </div>
+                            <ul class="list-disc pl-4 text-xs text-slate-500 space-y-0.5">
+                                ${ctrl.points.slice(0, 3).map(p => `<li>${p}</li>`).join('')}
+                            </ul>
+                        `;
+                        controlsDiv.appendChild(div);
+                    }
+                });
+            } else {
+                controlsDiv.innerHTML = '<p class="text-xs text-slate-400 italic">No specific controls mapped.</p>';
+            }
+
+            // Render solutions
+            const solutionsList = document.getElementById('match-solutions');
+            solutionsList.innerHTML = '';
+            if (risk.solutions && risk.solutions.length > 0) {
+                risk.solutions.forEach(sol => {
+                    const li = document.createElement('li');
+                    li.innerText = sol;
+                    solutionsList.appendChild(li);
+                });
+            } else {
+                solutionsList.innerHTML = '<li class="text-slate-400 italic">No solutions available.</li>';
+            }
+        }
+
+        function dismissMatch() {
+            matchDismissed = true;
+            currentMatch = null;
+            document.getElementById('match-suggestion').classList.add('hidden');
+            document.getElementById('no-match-notice').classList.add('hidden');
+        }
+
+        function bypassMatch() {
+            matchBypassed = true;
+            document.getElementById('match-suggestion').classList.add('hidden');
+            document.getElementById('no-match-notice').classList.remove('hidden');
+        }
+        // ---- End Matching Logic ----
+
+        async function submitRiskForm(event) {
+            event.preventDefault();
+
+            const selectValue = document.getElementById('risk-select').value;
+            if (!selectValue) return;
+
+            const name = document.getElementById('user-name').value;
+            const empId = document.getElementById('emp-id').value;
+
+            let payload = {};
+
+            if (selectValue === 'others') {
+                const desc = document.getElementById('custom-risk-desc').value;
+
+                if (!desc) {
+                    alert("Please provide a custom risk description.");
+                    return;
+                }
+
+                // Collect questionnaire answers (now mandatory for all custom risks)
+                let questionnaireAnswers = {};
+                QUESTIONS.forEach((q, i) => {
+                    const selected = document.querySelector(`input[name="question_${i}"]:checked`);
+                    questionnaireAnswers[q.q] = selected ? selected.value : "Not answered";
+                });
+
+                payload = {
+                    name: name,
+                    empId: empId,
+                    riskTitle: "Custom Risk",
+                    description: desc,
+                    impact: 0,
+                    likelihood: 0,
+                    timestamp: new Date().toISOString(),
+                    type: "custom",
+                    matchedRisk: currentMatch ? currentMatch.name : "",
+                    controls: currentMatch ? currentMatch.controls : [],
+                    solutions: currentMatch ? currentMatch.solutions : [],
+                    answers: questionnaireAnswers
+                };
+            } else {
+                const index = parseInt(selectValue, 10);
+                if (isNaN(index)) return;
+                const risk = riskData[index];
+
+                payload = {
+                    name: name,
+                    empId: empId,
+                    riskTitle: risk.name,
+                    description: risk.explanation || "Predefined Risk",
+                    impact: risk.i,
+                    likelihood: risk.l,
+                    timestamp: new Date().toISOString(),
+                    type: "predefined",
+                    matchedRisk: "",
+                    controls: [],
+                    solutions: []
+                };
+            }
+
+            try {
+                const response = await fetch('/save_risk', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                if (result.status === 'success') {
+                    alert("Risk reported successfully!");
+                    if (selectValue === 'others') {
+                        document.getElementById('custom-risk-desc').value = '';
+                        document.getElementById('match-suggestion').classList.add('hidden');
+                        document.getElementById('no-match-notice').classList.add('hidden');
+                        document.getElementById('questionnaire-panel').classList.add('hidden');
+                        document.getElementById('questionnaire-container').innerHTML = ''; // Clear survey
+                        currentMatch = null;
+                        matchDismissed = false;
+                    }
+                    document.getElementById('user-name').value = '';
+                    document.getElementById('emp-id').value = '';
+                    document.getElementById('risk-select').value = '';
+                    document.getElementById('dynamic-risk-content').classList.add('hidden');
+                } else {
+                    alert("Error saving risk: " + result.message);
+                }
+            } catch (error) {
+                console.error("Submission error:", error);
+                alert("Failed to submit risk. Are you running the server script?");
+            }
+        }
+
+        function initializeUI() {
+            initClauses();
+            updateTriad('confidentiality');
+            initRisks();
+        }
+
+        document.addEventListener('DOMContentLoaded', fetchData);
+    </script>
+</body>
+
+</html>
